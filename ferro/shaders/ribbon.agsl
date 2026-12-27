@@ -1,0 +1,31 @@
+// Satin folds cross the header. Work in the short axis to keep the bevel
+// constant on a narrow screen and at the sides of a tablet.
+uniform float2 resolution;
+uniform float time;
+layout(color) uniform half4 accent;
+
+float4 foldMetal(float2 uv, float phase, float width, float aa) {
+    float a = uv.x * 6.283185 + phase;
+    float y = 0.50 + 0.236 * sin(a) + 0.081 * cos(2.0 * a + phase);
+    float twist = cos(a - phase * 1.9);
+    float radius = width * (0.22 + 0.78 * abs(twist));
+    float d = (uv.y - y) / radius;
+    float normal = clamp(d, -1.0, 1.0);
+    float sheen = normal + 0.36 * sin(phase + 1.7 * a);
+    float light = 0.16 + 0.38 * (1.0 - smoothstep(-0.28, 0.03, sheen));
+    light += 0.62 * exp(-abs(sheen + 0.28) * 9.0) + 0.31 * exp(-abs(sheen - 0.69) * 4.0);
+    light += 0.37 * pow(abs(normal), 8.0);
+    float3 color = mix(float3(0.84, 0.90, 0.99), accent.rgb, 0.59) * light;
+    float mask = 1.0 - smoothstep(radius - aa, radius + aa, abs(uv.y - y));
+    return float4(min(color, float3(1.0)) * mask, mask);
+}
+
+half4 main(float2 p) {
+    float2 uv = p / max(float2(1.0), resolution);
+    float aa = 1.2 / max(1.0, resolution.y);
+    float t = time * 0.23;
+    float4 back = foldMetal(uv, 1.86 - t, 0.094, aa);
+    float4 front = foldMetal(uv, 0.46 + t, 0.158, aa);
+    float4 result = front + back * (1.0 - front.a);
+    return half4(result * smoothstep(0.0, 0.08, min(uv.x, 1.0 - uv.x)));
+}

@@ -244,6 +244,238 @@
         {"id": "center", "name": "Centered", "patch": {"theme": {"lyrics": {"align": "center"}}}},
         {"id": "native", "name": "LastWave", "patch": {"theme": {"lyrics": null}}}
       ]
+    },
+    {
+      "id": "home", "type": "choice", "name": "Home section", "group": "Navigation", "default": "listen",
+      "choices": [
+        {"id": "listen", "name": "Listen"},
+        {"id": "rotate", "name": "In rotation"},
+        {"id": "discover", "name": "Explore"}
+      ]
+    },
+    {
+      "id": "library", "type": "choice", "name": "Library section", "group": "Navigation", "default": "lists",
+      "choices": [
+        {"id": "lists", "name": "Playlists"},
+        {"id": "favorites", "name": "Liked"},
+        {"id": "downloads", "name": "Offline"},
+        {"id": "files", "name": "Local"}
+      ]
+    },
+    {
+      "id": "pages", "type": "choice", "name": "Home, library and artists", "group": "Navigation", "default": "ferro",
+      "choices": [
+        {"id": "ferro", "name": "FERRO"},
+        {"id": "app", "name": "LastWave"}
+      ]
+    },
+    {
+      "id": "details", "type": "choice", "name": "Albums and playlists", "group": "Navigation", "default": "compact",
+      "choices": [
+        {"id": "compact", "name": "Compact"},
+        {"id": "gallery", "name": "Gallery"}
+      ]
+    },
+    {
+      "id": "search", "type": "choice", "name": "Search", "group": "Navigation", "default": "ferro",
+      "choices": [
+        {"id": "ferro", "name": "FERRO"},
+        {"id": "app", "name": "LastWave"}
+      ]
+    },
+    {
+      "id": "intro", "type": "choice", "name": "Launch screen", "group": "Studio", "default": "metal",
+      "choices": [
+        {"id": "metal", "name": "Ribbon"},
+        {"id": "off", "name": "Off", "patch": {"startup": null}}
+      ]
+    }
+  ],
+  "startup": {
+    "lines": ["F E R R O"], "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "size": 25, "cursor": false,
+    "seconds": 1.45, "letterMs": 18, "shader": {"file": "shaders/ribbon.agsl", "animated": true},
+    "shaderSeconds": 0.76
+  },
+  "pages": [
+    {
+      "id": "listen", "title": "Listen", "replace": "home", "when": "$pages=ferro", "header": false,
+      "blocks": [
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "heading", "text": "FERRO", "size": 27, "weight": 1.5},
+            {
+              "type": "card", "corner": 24, "padding": 15, "go": "page:studio",
+              "blocks": [
+                {"type": "heading", "text": "Studio", "size": 15, "align": "center"}
+              ]
+            }
+          ]
+        },
+        {"type": "shader", "height": 74, "corner": 18, "shader": "shaders/ribbon.agsl"},
+        {"type": "search", "text": "Search your music", "corner": 28},
+        {"type": "tabs", "setting": "home"},
+        {"type": "speeddial", "when": "$home=listen"},
+        {"type": "feed", "when": "$home=listen"},
+        {
+          "type": "albums", "source": "top", "text": "On repeat", "when": "$home=rotate", "corner": 16, "layout": "row",
+          "gap": 13, "height": 136, "limit": 16
+        },
+        {
+          "type": "artists", "source": "top", "text": "Favorite artists", "when": "$home=rotate", "corner": 80,
+          "layout": "row", "gap": 13, "height": 136, "limit": 16
+        },
+        {"type": "songs", "source": "recent", "text": "Recently played", "when": "$home=rotate", "corner": 16, "limit": 60},
+        {"type": "explore", "when": "$home=discover"},
+        {
+          "type": "albums", "source": "feed", "text": "Record shelf", "when": "$home=discover", "corner": 16,
+          "layout": "row", "gap": 13, "height": 136, "limit": 16
+        },
+        {"type": "links", "when": "$home=discover", "links": ["discover", "releases", "podcasts", "genres", "moods"]},
+        {"type": "divider", "color": "#40{$finish}"},
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 24, "padding": 15, "go": "settings", "blocks": [{"type": "heading", "text": "Settings", "size": 15, "align": "center"}]},
+            {
+              "type": "card", "corner": 24, "padding": 15, "go": "downloads",
+              "blocks": [
+                {"type": "heading", "text": "Downloads", "size": 15, "align": "center"}
+              ]
+            }
+          ]
+        },
+        {"type": "space", "height": 34}
+      ]
+    },
+    {
+      "id": "collection", "title": "Collection", "replace": "library", "when": "$pages=ferro", "header": false,
+      "blocks": [
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "heading", "text": "Library", "size": 27, "weight": 1.5},
+            {
+              "type": "card", "corner": 24, "padding": 15, "go": "page:studio",
+              "blocks": [
+                {"type": "heading", "text": "Studio", "size": 15, "align": "center"}
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 24, "padding": 15, "go": "liked", "blocks": [{"type": "heading", "text": "Liked", "size": 15, "align": "center"}]},
+            {"type": "card", "corner": 24, "padding": 15, "go": "local", "blocks": [{"type": "heading", "text": "Local", "size": 15, "align": "center"}]},
+            {"type": "card", "corner": 24, "padding": 15, "go": "downloads", "blocks": [{"type": "heading", "text": "Offline", "size": 15, "align": "center"}]}
+          ]
+        },
+        {"type": "tabs", "setting": "library"},
+        {"type": "text", "text": "Use the palette button to create or edit playlists.", "size": 14, "when": "$library=lists"},
+        {"type": "playlists", "source": "library", "when": "$library=lists", "corner": 16, "layout": "grid", "columns": 2, "limit": 500},
+        {"type": "songs", "source": "liked", "when": "$library=favorites", "corner": 16, "limit": 500},
+        {"type": "songs", "source": "downloads", "when": "$library=downloads", "corner": 16, "limit": 500},
+        {"type": "songs", "source": "local", "when": "$library=files", "corner": 16, "limit": 500},
+        {"type": "space", "height": 42}
+      ]
+    },
+    {
+      "id": "find", "title": "Search", "replace": "search", "when": "$search=ferro",
+      "blocks": [
+        {"type": "search", "text": "Find a song, album or artist", "corner": 28},
+        {"type": "songs", "source": "results", "corner": 16},
+        {"type": "albums", "source": "results", "corner": 16},
+        {"type": "artists", "source": "results", "corner": 80},
+        {"type": "playlists", "source": "results", "corner": 16},
+        {"type": "text", "text": "Use the palette button for more search tools.", "size": 14},
+        {"type": "space", "height": 36}
+      ]
+    },
+    {
+      "id": "artist", "title": "Artist", "replace": "artist", "when": "$pages=ferro",
+      "blocks": [
+        {"type": "header", "height": 166, "corner": 90, "align": "center"},
+        {"type": "bio"},
+        {"type": "divider", "color": "#40{$finish}"},
+        {"type": "albums", "source": "this", "text": "Albums", "corner": 16, "layout": "row", "gap": 13, "height": 136, "limit": 16},
+        {"type": "albums", "source": "singles", "text": "Singles", "corner": 16, "layout": "row", "gap": 13, "height": 136, "limit": 16},
+        {"type": "songs", "source": "this", "text": "Songs", "corner": 16},
+        {"type": "artists", "source": "this", "text": "Similar artists", "corner": 80, "layout": "row", "gap": 13, "height": 136, "limit": 16}
+      ]
+    },
+    {
+      "id": "album", "title": "Album", "replace": "album", "when": "$details=gallery",
+      "blocks": [
+        {"type": "header", "height": 212, "corner": 22, "align": "center"},
+        {"type": "divider", "color": "#40{$finish}"},
+        {"type": "songs", "source": "this", "text": "Tracks", "corner": 16, "covers": false},
+        {"type": "albums", "source": "this", "text": "Other versions", "corner": 16, "layout": "row", "gap": 13, "height": 136, "limit": 16},
+        {"type": "space", "height": 40}
+      ]
+    },
+    {
+      "id": "playlist", "title": "Playlist", "replace": "playlist", "when": "$details=gallery",
+      "blocks": [
+        {"type": "header", "height": 212, "corner": 22, "align": "center"},
+        {"type": "divider", "color": "#40{$finish}"},
+        {"type": "songs", "source": "this", "text": "Tracks", "corner": 16, "covers": true},
+        {"type": "text", "text": "Use the palette button to edit this playlist.", "size": 14},
+        {"type": "space", "height": 40}
+      ]
+    },
+    {
+      "id": "studio", "title": "FERRO Studio", "inSettings": true,
+      "blocks": [
+        {"type": "heading", "text": "Player style", "size": 20},
+        {"type": "styles"},
+        {"type": "text", "text": "Pull the metal toward your finger. Tap to reveal the full cover.", "size": 14, "when": "$face=mercury"},
+        {"type": "text", "text": "The outer dial marks your progress. The disk moves with the music.", "size": 14, "when": "$face=horizon"},
+        {"type": "text", "text": "The three meters follow bass, midrange and treble from left to right.", "size": 14, "when": "$face=titanium"},
+        {"type": "text", "text": "Follow the lyrics below the glass. Refraction needs Android 13 or later.", "size": 14, "when": "$face=glass"},
+        {"type": "text", "text": "Touch the magnetic crown to stretch its spines.", "size": 14, "when": "$face=singularity"},
+        {"type": "divider", "color": "#40{$finish}"},
+        {"type": "heading", "text": "Metal finish", "size": 20},
+        {"type": "tabs", "setting": "finish"},
+        {"type": "shader", "height": 74, "corner": 18, "shader": "shaders/ribbon.agsl"},
+        {"type": "text", "text": "Compare all eight finishes in the player menu.", "size": 14},
+        {"type": "heading", "text": "Surface motion", "size": 20},
+        {"type": "tabs", "setting": "motion"},
+        {"type": "text", "text": "Adjust the reaction strength in Skins.", "size": 14},
+        {"type": "divider", "color": "#40{$finish}"},
+        {"type": "heading", "text": "Playback", "size": 20},
+        {"type": "text", "text": "Lyrics", "size": 14},
+        {"type": "tabs", "setting": "lyrics"},
+        {"type": "text", "text": "Queue", "size": 14},
+        {"type": "tabs", "setting": "queue"},
+        {"type": "heading", "text": "Navigation", "size": 20},
+        {"type": "text", "text": "Home, library and artists", "size": 14},
+        {"type": "tabs", "setting": "pages"},
+        {"type": "text", "text": "Albums and playlists", "size": 14},
+        {"type": "tabs", "setting": "details"},
+        {"type": "text", "text": "Search", "size": 14},
+        {"type": "tabs", "setting": "search"},
+        {"type": "text", "text": "Launch screen", "size": 14, "when": "$motion=true"},
+        {"type": "tabs", "setting": "intro", "when": "$motion=true"},
+        {"type": "divider", "color": "#40{$finish}"},
+        {"type": "heading", "text": "Shortcuts", "size": 20},
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 24, "padding": 15, "go": "skins", "blocks": [{"type": "heading", "text": "Skins", "size": 15, "align": "center"}]},
+            {"type": "card", "corner": 24, "padding": 15, "go": "settings", "blocks": [{"type": "heading", "text": "Settings", "size": 15, "align": "center"}]}
+          ]
+        },
+        {
+          "type": "row", "gap": 9,
+          "blocks": [
+            {"type": "card", "corner": 24, "padding": 15, "go": "stats", "blocks": [{"type": "heading", "text": "Stats", "size": 15, "align": "center"}]},
+            {"type": "card", "corner": 24, "padding": 15, "go": "discover", "blocks": [{"type": "heading", "text": "Discover", "size": 15, "align": "center"}]}
+          ]
+        },
+        {"type": "settings.search", "text": "Find a setting", "corner": 24},
+        {"type": "settings.categories"}
+      ]
     }
   ]
 }
