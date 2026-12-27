@@ -1,6 +1,6 @@
 {
   "format": 1, "id": "terminal-ui", "name": "Terminal UI", "author": "Pyrexus", "version": "1.0",
-  "description": "A music console in DM Mono. Pick a player and its light or dark palette under Player style. Open Terminal from Home for shortcuts and display settings.",
+  "description": "Five player layouts, eight color schemes and a command palette for LastWave. Pick a layout under Player style. Open Terminal on Home to change colors and browse shortcuts.",
   "sharedFont": "dm-mono",
   "theme": {
     "colors": {
@@ -18,22 +18,151 @@
     "lyrics": {"style": "terminal", "header": "~/lyrics", "prompt": "> ", "timestamps": true, "cursor": true, "transport": true, "tools": true},
     "queue": {
       "style": "custom", "title": "~/queue", "numbers": true, "covers": false, "times": true, "corner": 0, "gap": 2,
-      "textSize": 15, "weight": 500, "reorder": true, "remove": true, "tap": true
+      "textSize": 15, "weight": 500, "reorder": true, "remove": true, "tap": true,
+      "currentBackground": "#1C{$scheme}"
     }
   },
-  "looks": {"themeMode": "$mode", "menuBlur": false}, "topBar": "compact",
+  "looks": {"menuBlur": false}, "topBar": "compact",
   "navBar": {
     "tabs": ["feed", "stats", "playlists"], "labels": "always", "margin": 10, "height": 62, "corner": 0,
     "borderWidth": 1, "iconSize": 22, "indicator": "line",
     "animations": {
       "press": {"seconds": 0.15, "keyframes": [{"scale": 1}, {"scale": 0.92}, {"scale": 1}]},
       "select": {"seconds": 0.18, "keyframes": [{"y": 2, "opacity": 0.78}, {"y": 0, "opacity": 1}]}
-    }
+    },
+    "indicatorColor": "$scheme", "borderColor": "#69{$scheme}"
   },
-  "sheet": {"corner": 0, "borderWidth": 1, "dim": 0.56, "handle": true}, "menu": {"corner": 0, "borderWidth": 1},
-  "dialog": {"corner": 0, "borderWidth": 1},
-  "startup": {"lines": ["> lastwave", "  audio / ready"], "cursor": true, "seconds": 1.1, "letterMs": 27, "size": 17, "font": "fonts/DMMono-Medium.ttf"},
+  "sheet": {"corner": 0, "borderWidth": 1, "dim": 0.56, "handle": true, "handleColor": "$scheme"},
+  "menu": {"corner": 0, "borderWidth": 1}, "dialog": {"corner": 0, "borderWidth": 1},
+  "startup": {"lines": ["> lastwave", "  ~/music"], "cursor": true, "seconds": 1.1, "letterMs": 27, "size": 17, "font": "fonts/DMMono-Medium.ttf"},
   "settings": [
+    {
+      "id": "scheme", "name": "Color scheme",
+      "description": "Changes the whole interface, including every player. Paper, One Half Light and Tango Light use light backgrounds.",
+      "type": "choice", "group": "Display", "default": "70F1C0",
+      "choices": [
+        {
+          "id": "70F1C0", "name": "Phosphor",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#090F12", "surface": "#101A1D", "container": "#19272B",
+                "ink": "#EEF6EF", "muted": "#ABC1C2", "accent": "#70F1C0", "onAccent": "#08241E", "line": "#51696F",
+                "error": "#FF938B"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#090F12"}, "foreground": "#EEF6EF", "accent": "#70F1C0"},
+            "miniPlayer": {"background": "#101A1D", "foreground": "#EEF6EF"},
+            "navBar": {"active": "#70F1C0", "ink": "#ABC1C2", "background": "#101A1D"}
+          }
+        },
+        {
+          "id": "00634F", "name": "Paper",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#F6F5ED", "surface": "#FFFEF6", "container": "#E1EAE6",
+                "ink": "#12272A", "muted": "#425D61", "accent": "#00634F", "onAccent": "#FFFFFF", "line": "#748B8B",
+                "error": "#A42128"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#F6F5ED"}, "foreground": "#12272A", "accent": "#00634F"},
+            "miniPlayer": {"background": "#FFFEF6", "foreground": "#12272A"},
+            "navBar": {"active": "#00634F", "ink": "#425D61", "background": "#FFFEF6"}
+          }
+        },
+        {
+          "id": "61D6D6", "name": "Campbell",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#0C0C0C", "surface": "#171717", "container": "#222222",
+                "ink": "#F2F2F2", "muted": "#C1C1C1", "accent": "#61D6D6", "onAccent": "#041E21", "line": "#707070",
+                "error": "#FF8982"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#0C0C0C"}, "foreground": "#F2F2F2", "accent": "#61D6D6"},
+            "miniPlayer": {"background": "#171717", "foreground": "#F2F2F2"},
+            "navBar": {"active": "#61D6D6", "ink": "#C1C1C1", "background": "#171717"}
+          }
+        },
+        {
+          "id": "F9F1A5", "name": "PowerShell",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#012456", "surface": "#082D5E", "container": "#123869",
+                "ink": "#F5F8FF", "muted": "#BFD3F3", "accent": "#F9F1A5", "onAccent": "#112451", "line": "#6B8FB9",
+                "error": "#FFA7A2"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#012456"}, "foreground": "#F5F8FF", "accent": "#F9F1A5"},
+            "miniPlayer": {"background": "#082D5E", "foreground": "#F5F8FF"},
+            "navBar": {"active": "#F9F1A5", "ink": "#BFD3F3", "background": "#082D5E"}
+          }
+        },
+        {
+          "id": "D5A5FF", "name": "One Half Dark",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#242932", "surface": "#292F39", "container": "#313745",
+                "ink": "#F0EEF5", "muted": "#C2C8D6", "accent": "#D5A5FF", "onAccent": "#281938", "line": "#808798",
+                "error": "#FF9A9F"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#242932"}, "foreground": "#F0EEF5", "accent": "#D5A5FF"},
+            "miniPlayer": {"background": "#292F39", "foreground": "#F0EEF5"},
+            "navBar": {"active": "#D5A5FF", "ink": "#C2C8D6", "background": "#292F39"}
+          }
+        },
+        {
+          "id": "FFB64B", "name": "Amber CRT",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#120E06", "surface": "#1E180C", "container": "#2C2312",
+                "ink": "#FFF1CE", "muted": "#D8BF97", "accent": "#FFB64B", "onAccent": "#271704", "line": "#8B7246",
+                "error": "#FF9882"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#120E06"}, "foreground": "#FFF1CE", "accent": "#FFB64B"},
+            "miniPlayer": {"background": "#1E180C", "foreground": "#FFF1CE"},
+            "navBar": {"active": "#FFB64B", "ink": "#D8BF97", "background": "#1E180C"}
+          }
+        },
+        {
+          "id": "234FAD", "name": "One Half Light",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#FAFAFA", "surface": "#FFFFFF", "container": "#E9EBF0",
+                "ink": "#20242C", "muted": "#505666", "accent": "#234FAD", "onAccent": "#FFFFFF", "line": "#788299",
+                "error": "#A62238"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#FAFAFA"}, "foreground": "#20242C", "accent": "#234FAD"},
+            "miniPlayer": {"background": "#FFFFFF", "foreground": "#20242C"},
+            "navBar": {"active": "#234FAD", "ink": "#505666", "background": "#FFFFFF"}
+          }
+        },
+        {
+          "id": "99390B", "name": "Tango Light",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#FCF6EC", "surface": "#FFFCF7", "container": "#EFE5D8",
+                "ink": "#292721", "muted": "#645748", "accent": "#99390B", "onAccent": "#FFFFFF", "line": "#958372",
+                "error": "#9E2020"
+              }
+            },
+            "player": {"background": {"type": "color", "color": "#FCF6EC"}, "foreground": "#292721", "accent": "#99390B"},
+            "miniPlayer": {"background": "#FFFCF7", "foreground": "#292721"},
+            "navBar": {"active": "#99390B", "ink": "#645748", "background": "#FFFCF7"}
+          }
+        }
+      ]
+    },
     {
       "id": "queue", "name": "Queue layout", "group": "Playback", "type": "choice", "default": "list",
       "choices": [
@@ -58,17 +187,6 @@
           "patch": {"theme": {"motion": "cut", "press": "default", "lyrics": {"cursor": false}}, "navBar": {"animations": null}, "startup": null}
         }
       ]
-    },
-    {"id": "mode", "name": "mode", "type": "text", "default": "dark", "when": "$mode=custom"},
-    {"id": "base", "name": "base", "type": "color", "default": "#090F12", "when": "$mode=custom"},
-    {"id": "panel", "name": "panel", "type": "color", "default": "#101A1D", "when": "$mode=custom"},
-    {"id": "raise", "name": "raise", "type": "color", "default": "#19272B", "when": "$mode=custom"},
-    {"id": "ink", "name": "ink", "type": "color", "default": "#EEF6EF", "when": "$mode=custom"},
-    {"id": "sub", "name": "sub", "type": "color", "default": "#ABC1C2", "when": "$mode=custom"},
-    {"id": "rule", "name": "rule", "type": "color", "default": "#51696F", "when": "$mode=custom"},
-    {"id": "lit", "name": "lit", "type": "color", "default": "#70F1C0", "when": "$mode=custom"},
-    {"id": "key", "name": "key", "type": "color", "default": "#08241E", "when": "$mode=custom"},
-    {"id": "mark", "name": "mark", "type": "color", "default": "#FFBD71", "when": "$mode=custom"},
-    {"id": "day", "name": "day", "type": "slider", "default": 0, "when": "$mode=custom"}
+    }
   ]
 }
