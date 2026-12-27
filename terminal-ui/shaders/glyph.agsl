@@ -42,7 +42,7 @@ half4 main(float2 p) {
     float paper = 1.0 - step(0.52, dot(accent.rgb, float3(0.27, 0.59, 0.14)));
     float density = mix(luma, 1.0 - luma, paper);
     float2 q = floor(fract(p / cell) * float2(6.0, 8.0));
-    float ink = mod(floor(letter(q.x, sqrt(density)) / exp2(q.y)), 2.0);
+    float ink = mod(floor(letter(q.x, sqrt(clamp(density, 0.0, 1.0))) / exp2(q.y)), 2.0);
     ink *= 1.0 - max(step(5.0, q.x), step(7.0, q.y));
     float3 floorInk = mix(float3(0.025, 0.044, 0.054), float3(0.97, 0.965, 0.935), paper);
     float3 tint = mix(rgb, accent.rgb, 0.26);
