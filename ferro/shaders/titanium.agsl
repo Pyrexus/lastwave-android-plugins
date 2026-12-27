@@ -1,0 +1,61 @@
+// Rounded billet with a milled recess, countersunk fasteners and three
+// independent LED ladders cut into the bottom rail. No cover sampling.
+uniform float2 resolution;
+layout(color) uniform half4 accent;
+uniform float groundR, groundG, groundB;
+uniform float film;
+uniform float gain;
+uniform float time;
+uniform float bass, mid, treble;
+
+float roundedRect(float2 p, float2 halfSize, float corner) {
+    float2 v = abs(p) - halfSize + corner;
+    return length(max(v, float2(0.0))) + min(max(v.x, v.y), 0.0) - corner;
+}
+
+float strokeAt(float d, float width, float aa) {
+    return 1.0 - smoothstep(width - aa, width + aa, abs(d));
+}
+
+half4 main(float2 pixel) {
+    float scale = max(1.0, min(resolution.x, resolution.y));
+    float aa = 1.55 / scale;
+    float2 p = (pixel - resolution * 0.5) * (2.0 / scale);
+    float3 ground = float3(groundR, groundG, groundB) / 255.0;
+    float edge = roundedRect(p, float2(0.976), 0.158);
+    if (edge >= aa) return half4(ground, 1.0);
+    float hole = roundedRect(p + float2(0.0, 0.029), float2(0.829), 0.067);
+    if (hole < -aa) return half4(0.0);
+    float3 steel = mix(float3(0.74, 0.78, 0.82), accent.rgb, 0.32);
+    float u = 1.72 * p.x - 0.60 * p.y + 0.27 * sin(time * 0.42);
+    if (film > 0.5) steel = 0.70 + 0.30 * cos(float3(0.0, 2.1, 4.2) + 2.8 * u);
+    float grain = fract(sin(floor(pixel.y * 0.72) * 12.27) * 1729.0) - 0.5;
+    float light = 0.56 + 0.23 * cos(3.4 * u) + 0.12 * sin(u * 7.0) + 0.088 * grain;
+    float3 body = steel * light;
+    float shine = smoothstep(-0.5, 0.62, p.x - p.y);
+    body = mix(body, steel * 0.18, strokeAt(edge + 0.021, 0.007, aa));
+    body += (0.5 + 0.46 * shine) * strokeAt(edge + 0.009, 0.004, aa);
+    body = mix(body, float3(0.045, 0.05, 0.057), 1.0 - smoothstep(0.014, 0.030, hole));
+    body += 0.54 * strokeAt(hole - 0.031, 0.003, aa) * (1.0 - shine);
+    float2 screw = abs(p) - float2(0.881);
+    float r = length(screw);
+    float3 head = steel * (0.60 + 0.29 * sin(110.0 * screw.y));
+    head *= 1.0 - 0.91 * strokeAt(screw.y + screw.x * 0.54, 0.004, aa);
+    body = mix(body, head, 1.0 - smoothstep(0.034, 0.034 + aa, r));
+    body *= 1.0 - 0.88 * strokeAt(r - 0.034, 0.003, aa);
+    // Fixed scale marks stay engraved when playback stops.
+    float2 meter = float2(p.x, p.y - 0.884);
+    float slot = roundedRect(meter, float2(0.691, 0.040), 0.024);
+    body = mix(body, float3(0.034, 0.040, 0.052), 1.0 - smoothstep(-aa, aa, slot));
+    float lane = (meter.x + 0.66) / 0.44;
+    float value = lane < 1.0 ? bass : (lane < 2.0 ? mid : treble);
+    float local = fract(lane);
+    float lamp = roundedRect(float2((fract(local * 13.0) - 0.5) * 0.0338, meter.y), float2(0.009, 0.019), 0.004);
+    if (abs(p.x) < 0.66 && local > 0.075) {
+        float level = 0.13 + 0.87 * step(local, gain * value + 0.12);
+        body = mix(body, mix(steel, float3(1.0), 0.3) * level, 1.0 - smoothstep(-aa, aa, lamp));
+    }
+    float alpha = smoothstep(-aa, aa, hole);
+    float3 color = mix(min(body, float3(1.0)), ground, smoothstep(-aa, aa, edge));
+    return half4(color * alpha, alpha);
+}

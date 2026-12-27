@@ -1,0 +1,45 @@
+// Liquid Glass. Refract the real cover through a convex edge. Android
+// versions without content filters retain the native rounded sleeve.
+uniform shader content;
+uniform float2 resolution;
+uniform float2 touch;
+uniform float time;
+uniform float bass;
+uniform float treble;
+uniform float gain;
+uniform float film;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+    float2 uv = p / max(resolution, float2(1.0));
+    float2 q = uv * 2.0 - 1.0;
+    float2 q2 = q * q;
+    float2 q4 = q2 * q2;
+    float r = pow(dot(q4, q4), 0.125);
+    float bevel = smoothstep(0.74, 1.025, r);
+    float2 normal = normalize(q4 * q2 * q + float2(0.00001));
+    float2 offset = normal * bevel * (0.078 + 0.015 * bass * gain);
+    float ripple = 0.0;
+    if (touch.x >= 0.0 && touch.y >= 0.0 && touch.x < resolution.x && touch.y < resolution.y) {
+        float2 v = (p - touch) / max(resolution, float2(1.0));
+        float radius = length(v);
+        ripple = sin(34.0 * radius - 3.0 * time) * exp(-6.0 * radius);
+        offset += 0.042 * ripple * v / max(0.02, radius);
+    }
+    float2 centre = (uv - offset) * resolution;
+    float2 split = offset * resolution * (0.055 + 0.04 * treble * gain + 0.085 * film);
+    float2 last = max(float2(0.5), resolution - 0.5);
+    half4 src = content.eval(clamp(centre, float2(0.5), last));
+    float red = content.eval(clamp(centre - split, float2(0.5), last)).r;
+    float blue = content.eval(clamp(centre + split, float2(0.5), last)).b;
+    float3 color = float3(red, src.g, blue);
+    float shimmer = q.x + 0.47 * q.y + 1.66 * cos(time * 0.48);
+    float sheen = 0.11 * exp(-shimmer * shimmer * 18.0);
+    float edge = 0.54 * exp(-abs(r - 0.981) * 103.0) + 0.23 * bevel;
+    float side = clamp(0.55 - 0.40 * dot(normal, float2(0.5, 0.86)), 0.0, 1.0);
+    float3 glass = mix(float3(1.0), accent.rgb, 0.3);
+    color = color * (1.0 - 0.31 * bevel) + glass * (sheen + edge * side + abs(ripple) * 0.14);
+    float alpha = (1.0 - smoothstep(0.989, 1.0, r)) * src.a;
+    return half4(clamp(color, float3(0.0), float3(1.0)) * alpha, alpha);
+}

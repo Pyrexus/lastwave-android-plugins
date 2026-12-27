@@ -1,0 +1,14 @@
+// The sung phrase catches the light as the lyric clock sweeps across it.
+// On earlier Android versions LastWave uses the solid sung colour.
+uniform float2 resolution;
+uniform float word;
+layout(color) uniform half4 sung;
+
+half4 main(float2 p) {
+    float2 uv = p / max(float2(1.0), resolution);
+    float side = step(0.52, dot(sung.rgb, float3(0.27, 0.59, 0.14)));
+    float d = uv.x + uv.y * 0.13 + 0.17 - word * 1.46;
+    float polish = 0.17 * smoothstep(0.28, 0.78, uv.y) + 0.54 * exp(-abs(d) * 14.0);
+    float3 ink = mix(sung.rgb, float3(side), polish);
+    return half4(ink * sung.a, sung.a);
+}

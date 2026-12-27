@@ -19,7 +19,7 @@
       "style": "custom", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "textSize": 27, "weight": 600,
       "align": "start", "gap": 21, "anchor": 0.39, "lines": 0, "fade": 0.095, "seek": true, "transition": 325,
       "past": {"opacity": 0.72}, "next": {"opacity": 0.82}, "current": {"color": "$finish"}, "words": true,
-      "subLineSize": 16
+      "subLineSize": 16, "textShader": "shaders/engraving.agsl"
     },
     "queue": {
       "style": "custom", "title": "Up next", "coverSize": 52, "coverCorner": 15, "covers": true, "times": true,
