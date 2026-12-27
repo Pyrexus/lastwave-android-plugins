@@ -1,0 +1,249 @@
+{
+  "format": 1, "id": "ferro", "name": "FERRO", "author": "Pyrexus", "version": "1.0",
+  "description": "A music player in liquid metal. Touch the listening surface, switch between five players and choose from eight dark and light finishes. Tap the artwork for a clean cover. Open Studio on Home to tune FERRO.",
+  "sharedFont": "familjen-grotesk",
+  "theme": {
+    "colors": {
+      "dark": {
+        "background": "#080A0D", "surface": "#12161C", "container": "#20262E", "ink": "#F6F9FF", "muted": "#B7C3D2",
+        "accent": "#B2D9FF", "onAccent": "#0A1A29", "line": "#738599", "error": "#FF9E98"
+      },
+      "light": {
+        "background": "#EDF0F4", "surface": "#FAFCFF", "container": "#DCE2EA", "ink": "#131B24", "muted": "#424F61",
+        "accent": "#204F80", "onAccent": "#FFFFFF", "line": "#647486", "error": "#A02032"
+      }
+    },
+    "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "corners": "default", "cornerScale": 1.18, "coverTint": false,
+    "glass": true, "detailLayout": "compact", "motion": "fade", "motionFps": 24,
+    "lyrics": {
+      "style": "custom", "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "textSize": 27, "weight": 600,
+      "align": "start", "gap": 21, "anchor": 0.39, "lines": 0, "fade": 0.095, "seek": true, "transition": 325,
+      "past": {"opacity": 0.72}, "next": {"opacity": 0.82}, "current": {"color": "$finish"}, "words": true,
+      "subLineSize": 16
+    },
+    "queue": {
+      "style": "custom", "title": "Up next", "coverSize": 52, "coverCorner": 15, "covers": true, "times": true,
+      "textSize": 16, "weight": 600, "corner": 20, "gap": 6, "tap": true, "reorder": true, "remove": true,
+      "current": "$finish", "currentBackground": "#13{$finish}"
+    }
+  },
+  "topBar": "compact",
+  "navBar": {
+    "tabs": ["feed", "stats", "playlists"], "height": 64, "margin": 14, "corner": 32, "borderWidth": 1,
+    "borderColor": "#40{$finish}", "iconSize": 23, "labels": "always", "indicator": "glow",
+    "indicatorColor": "$finish",
+    "animations": {
+      "select": {"seconds": 0.28, "keyframes": [{"scale": 0.9, "y": 2}, {"scale": 1.04, "y": -1}, {"scale": 1, "y": 0}]},
+      "press": {"seconds": 0.16, "keyframes": [{"scale": 1}, {"scale": 0.94}, {"scale": 1}]}
+    }
+  },
+  "sheet": {"corner": 30, "dim": 0.54, "handleColor": "$finish", "borderWidth": 1, "borderColor": "#40{$finish}"},
+  "menu": {"corner": 20, "borderWidth": 1, "borderColor": "#40{$finish}"},
+  "dialog": {"corner": 27, "borderWidth": 1, "borderColor": "#40{$finish}"},
+  "settings": [
+    {
+      "id": "finish", "type": "choice", "name": "Metal finish", "group": "Studio", "default": "B2D9FF",
+      "choices": [
+        {
+          "id": "B2D9FF", "name": "Obsidian Chrome",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#080A0D", "surface": "#12161C", "container": "#20262E",
+                "ink": "#F6F9FF", "muted": "#B7C3D2", "accent": "#B2D9FF", "onAccent": "#0A1A29", "line": "#738599",
+                "error": "#FF9E98"
+              },
+              "queue": {"muted": "#B7C3D2"}, "lyrics": {"unsung": "#B7C3D2", "subLineColor": "#B7C3D2"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#12161C", "#080A0D", "#080A0D"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#080A0D"}, "foreground": "#F6F9FF", "accent": "#B2D9FF",
+              "artwork": {"shader": {"uniforms": {"groundR": 8, "groundG": 10, "groundB": 13, "film": 0}}}
+            },
+            "navBar": {"ink": "#B7C3D2", "active": "#B2D9FF", "colors": ["#20262E", "#12161C", "#12161C"]},
+            "miniPlayer": {"background": "#12161C", "foreground": "#F6F9FF"}
+          }
+        },
+        {
+          "id": "204F80", "name": "Silver",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#EDF0F4", "surface": "#FAFCFF", "container": "#DCE2EA",
+                "ink": "#131B24", "muted": "#424F61", "accent": "#204F80", "onAccent": "#FFFFFF", "line": "#647486",
+                "error": "#A02032"
+              },
+              "queue": {"muted": "#424F61"}, "lyrics": {"unsung": "#424F61", "subLineColor": "#424F61"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#FAFCFF", "#EDF0F4", "#EDF0F4"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#EDF0F4"}, "foreground": "#131B24", "accent": "#204F80",
+              "artwork": {"shader": {"uniforms": {"groundR": 237, "groundG": 240, "groundB": 244, "film": 0}}}
+            },
+            "navBar": {"ink": "#424F61", "active": "#204F80", "colors": ["#DCE2EA", "#FAFCFF", "#FAFCFF"]},
+            "miniPlayer": {"background": "#FAFCFF", "foreground": "#131B24"}
+          }
+        },
+        {
+          "id": "FFB797", "name": "Rose Gold",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#150E0F", "surface": "#21191A", "container": "#312428",
+                "ink": "#FFF4EF", "muted": "#D6BCB6", "accent": "#FFB797", "onAccent": "#351910", "line": "#AE7C74",
+                "error": "#FFA5B1"
+              },
+              "queue": {"muted": "#D6BCB6"}, "lyrics": {"unsung": "#D6BCB6", "subLineColor": "#D6BCB6"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#21191A", "#150E0F", "#150E0F"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#150E0F"}, "foreground": "#FFF4EF", "accent": "#FFB797",
+              "artwork": {"shader": {"uniforms": {"groundR": 21, "groundG": 14, "groundB": 15, "film": 0}}}
+            },
+            "navBar": {"ink": "#D6BCB6", "active": "#FFB797", "colors": ["#312428", "#21191A", "#21191A"]},
+            "miniPlayer": {"background": "#21191A", "foreground": "#FFF4EF"}
+          }
+        },
+        {
+          "id": "ADFBDB", "name": "Oil Slick",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#0C0A17", "surface": "#18162A", "container": "#28233A",
+                "ink": "#F4F2FF", "muted": "#C1B9DC", "accent": "#ADFBDB", "onAccent": "#082821", "line": "#847DA6",
+                "error": "#FF98B7"
+              },
+              "queue": {"muted": "#C1B9DC"}, "lyrics": {"unsung": "#C1B9DC", "subLineColor": "#C1B9DC"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#18162A", "#0C0A17", "#0C0A17"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#0C0A17"}, "foreground": "#F4F2FF", "accent": "#ADFBDB",
+              "artwork": {"shader": {"uniforms": {"groundR": 12, "groundG": 10, "groundB": 23, "film": 1}}}
+            },
+            "navBar": {"ink": "#C1B9DC", "active": "#ADFBDB", "colors": ["#28233A", "#18162A", "#18162A"]},
+            "miniPlayer": {"background": "#18162A", "foreground": "#F4F2FF"}
+          }
+        },
+        {
+          "id": "005868", "name": "Arctic Titanium",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#ECF5F6", "surface": "#F9FEFF", "container": "#D7E7EA",
+                "ink": "#0B2029", "muted": "#365560", "accent": "#005868", "onAccent": "#FFFFFF", "line": "#52727B",
+                "error": "#A42135"
+              },
+              "queue": {"muted": "#365560"}, "lyrics": {"unsung": "#365560", "subLineColor": "#365560"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#F9FEFF", "#ECF5F6", "#ECF5F6"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#ECF5F6"}, "foreground": "#0B2029", "accent": "#005868",
+              "artwork": {"shader": {"uniforms": {"groundR": 236, "groundG": 245, "groundB": 246, "film": 0}}}
+            },
+            "navBar": {"ink": "#365560", "active": "#005868", "colors": ["#D7E7EA", "#F9FEFF", "#F9FEFF"]},
+            "miniPlayer": {"background": "#F9FEFF", "foreground": "#0B2029"}
+          }
+        },
+        {
+          "id": "74DDFB", "name": "Blue Steel",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#07101B", "surface": "#101F33", "container": "#192B42",
+                "ink": "#EAF4FF", "muted": "#ADC7DD", "accent": "#74DDFB", "onAccent": "#001E2A", "line": "#728EAE",
+                "error": "#FFA497"
+              },
+              "queue": {"muted": "#ADC7DD"}, "lyrics": {"unsung": "#ADC7DD", "subLineColor": "#ADC7DD"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#101F33", "#07101B", "#07101B"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#07101B"}, "foreground": "#EAF4FF", "accent": "#74DDFB",
+              "artwork": {"shader": {"uniforms": {"groundR": 7, "groundG": 16, "groundB": 27, "film": 0}}}
+            },
+            "navBar": {"ink": "#ADC7DD", "active": "#74DDFB", "colors": ["#192B42", "#101F33", "#101F33"]},
+            "miniPlayer": {"background": "#101F33", "foreground": "#EAF4FF"}
+          }
+        },
+        {
+          "id": "674311", "name": "Champagne",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#F8F3E7", "surface": "#FFFBF2", "container": "#EDE3D0",
+                "ink": "#241E15", "muted": "#574B36", "accent": "#674311", "onAccent": "#FFFFFF", "line": "#7D705B",
+                "error": "#A51D2E"
+              },
+              "queue": {"muted": "#574B36"}, "lyrics": {"unsung": "#574B36", "subLineColor": "#574B36"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#FFFBF2", "#F8F3E7", "#F8F3E7"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#F8F3E7"}, "foreground": "#241E15", "accent": "#674311",
+              "artwork": {"shader": {"uniforms": {"groundR": 248, "groundG": 243, "groundB": 231, "film": 0}}}
+            },
+            "navBar": {"ink": "#574B36", "active": "#674311", "colors": ["#EDE3D0", "#FFFBF2", "#FFFBF2"]},
+            "miniPlayer": {"background": "#FFFBF2", "foreground": "#241E15"}
+          }
+        },
+        {
+          "id": "85334F", "name": "Porcelain Rose",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#FBF1F1", "surface": "#FFFAFA", "container": "#F0DEDF",
+                "ink": "#2B1A20", "muted": "#624850", "accent": "#85334F", "onAccent": "#FFFFFF", "line": "#876771",
+                "error": "#9A1932"
+              },
+              "queue": {"muted": "#624850"}, "lyrics": {"unsung": "#624850", "subLineColor": "#624850"}
+            },
+            "appBackground": {"type": "gradient", "colors": ["#FFFAFA", "#FBF1F1", "#FBF1F1"], "angle": 22},
+            "player": {
+              "background": {"type": "color", "color": "#FBF1F1"}, "foreground": "#2B1A20", "accent": "#85334F",
+              "artwork": {"shader": {"uniforms": {"groundR": 251, "groundG": 241, "groundB": 241, "film": 0}}}
+            },
+            "navBar": {"ink": "#624850", "active": "#85334F", "colors": ["#F0DEDF", "#FFFAFA", "#FFFAFA"]},
+            "miniPlayer": {"background": "#FFFAFA", "foreground": "#2B1A20"}
+          }
+        }
+      ],
+      "description": "The finish sets the brightness of the entire skin. Silver, Arctic Titanium, Champagne and Porcelain Rose are light."
+    },
+    {
+      "id": "motion", "type": "choice", "name": "Surface motion", "group": "Studio", "default": "true",
+      "choices": [
+        {"id": "true", "name": "Live"},
+        {
+          "id": "false", "name": "Still",
+          "patch": {
+            "startup": null, "theme": {"motion": "cut", "lyrics": {"transition": 0, "textShader": null}},
+            "navBar": {"animations": null}, "player": {"animations": null}
+          }
+        }
+      ],
+      "description": "Still stops the moving lights and the response to sound. Seeking and timed lyrics stay active."
+    },
+    {
+      "id": "gain", "type": "slider", "name": "Reaction strength", "min": 0, "max": 1.4, "step": 0.1, "default": 0.85,
+      "group": "Studio", "when": "$motion=true"
+    },
+    {
+      "id": "plain", "name": "Show original artwork", "type": "switch", "default": false, "group": "Studio",
+      "description": "Tap any cover in Now Playing to change this."
+    },
+    {
+      "id": "queue", "type": "choice", "name": "Queue", "group": "Playback", "default": "sleeves",
+      "choices": [
+        {"id": "sleeves", "name": "Sleeves"},
+        {"id": "compact", "name": "Compact", "patch": {"theme": {"queue": {"covers": false, "numbers": true, "gap": 2}}}},
+        {"id": "native", "name": "LastWave", "patch": {"theme": {"queue": null}}}
+      ]
+    },
+    {
+      "id": "lyrics", "type": "choice", "name": "Lyrics", "group": "Playback", "default": "engraved",
+      "choices": [
+        {"id": "engraved", "name": "Engraved"},
+        {"id": "center", "name": "Centered", "patch": {"theme": {"lyrics": {"align": "center"}}}},
+        {"id": "native", "name": "LastWave", "patch": {"theme": {"lyrics": null}}}
+      ]
+    }
+  ]
+}
