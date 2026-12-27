@@ -29,7 +29,7 @@ float3 reflectStudio(float3 n, float2 p, float t) {
     float softbox = 1.0 - smoothstep(0.115, 0.156, strip);
     field += softbox * smoothstep(-0.7, 0.45, ray.z) * 0.82;
     field += 0.52 * exp(-abs(ray.x + 0.22 * ray.y - 0.78) * 45.0);
-    field += 0.3 * pow(1.0 - n.z, 3.0);
+    field += 0.3 * pow(max(0.0, 1.0 - n.z), 3.0);
     float3 alloy = mix(float3(0.82, 0.88, 0.96), accent.rgb, 0.50);
     if (film > 0.5) {
         alloy = 0.68 + 0.32 * cos(float3(0.0, 2.1, 4.2) + 7.0 * n.z + 3.0 * p.y + t);
@@ -63,19 +63,22 @@ half4 main(float2 pixel) {
         pinch = 0.072 * exp(-7.5 * dot(delta, delta));
     }
     float centre = 0.684 + sway * 0.67 + 0.018 * low + pinch * 0.48;
+    // Roll off the outer radius under combined touch and bass peaks.
     float radius = 0.132 + sway * 0.44 + 0.039 * low + pinch * 0.52;
+    float over = max(centre + radius - 0.935, 0.0);
+    radius -= over * over / (0.031 + over);
     float direction = sign(r - centre);
     float2 gradient = radial * direction - tangent * (0.44 + 0.67 * direction) * slope / r;
     float3 body = float3(abs(r - centre) - radius, gradient);
     // The smaller satellites exchange mass with the rim as the current turns.
     float u = 0.65 * t;
     float2 orbit = float2(cos(u), sin(u));
-    body = joinDrop(body, p - orbit * (0.867 + 0.035 * sin(t)), 0.070 + 0.016 * low);
+    body = joinDrop(body, p - orbit * (0.852 + 0.029 * sin(t)), 0.070 + 0.016 * low);
     body = joinDrop(body, p + orbit * 0.905, 0.041 + 0.017 * high);
     float2 pair = float2(-orbit.y, orbit.x);
     body = joinDrop(body, p - pair * 0.926, 0.029 + 0.015 * high);
     body = joinDrop(body, p + pair * (0.88 + 0.04 * cos(2.0 * t)), 0.063);
-    float shadow = exp(-max(body.x, 0.0) * 27.0);
+    float shadow = exp(-max(body.x, 0.0) * 27.0) * (1.0 - smoothstep(0.974, 1.0, r));
     float3 floorColor = mix(ground, accent.rgb, 0.075 * shadow);
     float outside = step(centre, r);
     float alpha = mix(0.52 * shadow, 1.0, outside);

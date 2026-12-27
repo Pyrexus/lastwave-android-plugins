@@ -24,18 +24,19 @@
     "queue": {
       "style": "custom", "title": "Up next", "coverSize": 52, "coverCorner": 15, "covers": true, "times": true,
       "textSize": 16, "weight": 600, "corner": 20, "gap": 6, "tap": true, "reorder": true, "remove": true,
-      "current": "$finish", "currentBackground": "#13{$finish}"
+      "current": "$finish", "currentBackground": "#13{$finish}", "font": "fonts/FamiljenGrotesk-SemiBold.ttf"
     }
   },
   "topBar": "compact",
   "navBar": {
     "tabs": ["feed", "stats", "playlists"], "height": 64, "margin": 14, "corner": 32, "borderWidth": 1,
     "borderColor": "#40{$finish}", "iconSize": 23, "labels": "always", "indicator": "glow",
-    "indicatorColor": "$finish",
+    "indicatorColor": "#54{$finish}",
     "animations": {
       "select": {"seconds": 0.28, "keyframes": [{"scale": 0.9, "y": 2}, {"scale": 1.04, "y": -1}, {"scale": 1, "y": 0}]},
       "press": {"seconds": 0.16, "keyframes": [{"scale": 1}, {"scale": 0.94}, {"scale": 1}]}
-    }
+    },
+    "angle": 15
   },
   "sheet": {"corner": 30, "dim": 0.54, "handleColor": "$finish", "borderWidth": 1, "borderColor": "#40{$finish}"},
   "menu": {"corner": 20, "borderWidth": 1, "borderColor": "#40{$finish}"},
@@ -222,8 +223,8 @@
       "description": "Still stops the moving lights and the response to sound. Seeking and timed lyrics stay active."
     },
     {
-      "id": "gain", "type": "slider", "name": "Reaction strength", "min": 0, "max": 1.4, "step": 0.1, "default": 0.85,
-      "group": "Studio", "when": "$motion=true"
+      "id": "gain", "type": "slider", "name": "Reaction strength", "min": 0, "max": 1.4, "step": 0.05,
+      "default": 0.85, "group": "Studio", "when": "$motion=true"
     },
     {
       "id": "plain", "name": "Show original artwork", "type": "switch", "default": false, "group": "Studio",
@@ -315,7 +316,7 @@
             }
           ]
         },
-        {"type": "shader", "height": 74, "corner": 18, "shader": "shaders/ribbon.agsl"},
+        {"type": "shader", "height": 74, "corner": 18, "shader": {"file": "shaders/ribbon.agsl", "animated": "$motion"}},
         {"type": "search", "text": "Search your music", "corner": 28},
         {"type": "tabs", "setting": "home"},
         {"type": "speeddial", "when": "$home=listen"},
@@ -440,7 +441,7 @@
         {"type": "divider", "color": "#40{$finish}"},
         {"type": "heading", "text": "Metal finish", "size": 20},
         {"type": "tabs", "setting": "finish"},
-        {"type": "shader", "height": 74, "corner": 18, "shader": "shaders/ribbon.agsl"},
+        {"type": "shader", "height": 74, "corner": 18, "shader": {"file": "shaders/ribbon.agsl", "animated": "$motion"}},
         {"type": "text", "text": "Compare all eight finishes in the player menu.", "size": 14},
         {"type": "heading", "text": "Surface motion", "size": 20},
         {"type": "tabs", "setting": "motion"},
@@ -708,8 +709,14 @@
                 "children": [
                   {"type": "text", "text": "{time}", "textSize": 13, "bold": true},
                   {
-                    "type": "progress", "style": "knob", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "weight": 1,
-                    "when": "$face=mercury", "seek": true
+                    "type": "stack", "weight": 1, "when": "$face=mercury", "minHeight": 48, "maxHeight": 48,
+                    "children": [
+                      {"type": "progress", "style": "knob", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "seek": true, "width": 1},
+                      {
+                        "type": "shader", "width": 1, "height": 1,
+                        "shader": {"file": "shaders/flow.agsl", "animated": "$motion", "beat": "$motion", "uniforms": {"gain": "$gain"}}
+                      }
+                    ]
                   },
                   {
                     "type": "progress", "style": "segments", "thickness": 12, "color": "$finish", "track": "#57{$finish}",
@@ -1035,8 +1042,14 @@
             "children": [
               {"type": "text", "text": "{time}", "textSize": 13, "bold": true},
               {
-                "type": "progress", "style": "knob", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "weight": 1,
-                "when": "$face=mercury", "seek": true
+                "type": "stack", "weight": 1, "when": "$face=mercury", "minHeight": 48, "maxHeight": 48,
+                "children": [
+                  {"type": "progress", "style": "knob", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "seek": true, "width": 1},
+                  {
+                    "type": "shader", "width": 1, "height": 1,
+                    "shader": {"file": "shaders/flow.agsl", "animated": "$motion", "beat": "$motion", "uniforms": {"gain": "$gain"}}
+                  }
+                ]
               },
               {
                 "type": "progress", "style": "segments", "thickness": 12, "color": "$finish", "track": "#57{$finish}",

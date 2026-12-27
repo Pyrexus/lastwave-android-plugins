@@ -1,0 +1,33 @@
+// A liquid bridge around the host's seek thumb. The native knob and bar
+// underneath stay visible while seeking or if the renderer is unavailable.
+uniform float2 resolution;
+uniform float progress;
+uniform float time;
+uniform float bass;
+uniform float gain;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    // The touch target is 48 dp high. LastWave insets the knob by 1.5 strokes.
+    float unit = 48.0 / max(1.0, resolution.y);
+    float span = max(0.0, resolution.x * unit - 15.0);
+    float2 q = p * unit - float2(7.5, 24.0);
+    float stopX = span * progress;
+    float aa = unit * 0.93;
+    if (q.x < -7.5 || q.x > stopX + 7.5 || abs(q.y) > 8.0) return half4(0.0);
+    float phase = q.x * 0.096 - time * 2.5;
+    float wave = 0.48 * sin(phase) + 0.31 * sin(1.73 * phase);
+    float width = 2.9 + wave * (0.54 + 0.58 * bass * gain);
+    float head = q.x - stopX;
+    float neck = exp(-abs(head) * 0.083);
+    float radius = width + (7.2 - width) * neck;
+    float2 delta = float2(q.x - clamp(q.x, 0.0, stopX), q.y);
+    float dist = length(delta) - radius;
+    float mask = 1.0 - smoothstep(-aa, aa, dist);
+    float u = q.y / radius + 0.38 * wave - 0.4 * neck;
+    float glint = exp(-abs(u + 0.31) * 5.0);
+    float3 metal = mix(accent.rgb, float3(1.0), glint * 0.79);
+    metal *= 0.85 + 0.15 * sin(u * 6.0 + phase * 0.5);
+    float alpha = 0.92 * mask;
+    return half4(metal * alpha, alpha);
+}
