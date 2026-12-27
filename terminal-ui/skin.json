@@ -423,5 +423,239 @@
         ]
       }
     ]
-  }
+  },
+  "sheets": [
+    {
+      "id": "console", "title": "Audio controls", "height": 0.7, "corner": 0, "handle": true,
+      "elements": [
+        {
+          "type": "scroll", "width": 0.92, "maxWidth": 560, "height": 0.99, "arrange": "start", "gap": 6,
+          "children": [
+            {
+              "type": "text", "text": "> audio", "textSize": 13, "align": "start", "width": 1, "bold": true,
+              "color": "$scheme", "spacing": 0.08, "minHeight": 26
+            },
+            {
+              "type": "row", "width": 1, "gap": 8,
+              "children": [
+                {"type": "button", "action": "mute", "size": 34},
+                {"type": "volume", "weight": 1, "style": "segments", "thickness": 12, "steps": 32, "track": "#36{$scheme}"},
+                {"type": "text", "text": "{volume}%", "textSize": 13, "minWidth": 48}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "quality", "gap": 8, "padding": 8, "minHeight": 48, "when": "quality",
+              "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "signal", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{quality}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "speed", "gap": 8, "padding": 8, "minHeight": 48,
+              "children": [
+                {"type": "text", "text": "speed", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{speed}×", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "sleepTimer", "gap": 8, "padding": 8, "minHeight": 48,
+              "when": "sleeptimer", "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "sleep", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{sleep}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "sleepTimer", "gap": 8, "padding": 8, "minHeight": 48,
+              "when": "!sleeptimer", "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "sleep", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "off", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "equalizer", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "EQ", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "autoEq", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "AutoEQ", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "output", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Output", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text", "text": "> transport", "textSize": 13, "align": "start", "width": 1, "bold": true,
+              "color": "$scheme", "spacing": 0.08, "minHeight": 26
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "back30", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "−30s", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "back10", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "−10s", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "forward10", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "+10s", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "forward30", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "+30s", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "restart", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Restart", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "rotate", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Rotate", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "video", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Video", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text", "text": "> track", "textSize": 13, "align": "start", "width": 1, "bold": true,
+              "color": "$scheme", "spacing": 0.08, "minHeight": 26
+            },
+            {
+              "type": "row", "width": 1, "action": "details", "gap": 8, "padding": 8, "minHeight": 48,
+              "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "title", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{title}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "artist", "gap": 8, "padding": 8, "minHeight": 48,
+              "children": [
+                {"type": "text", "text": "artist", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{artist}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "album", "gap": 8, "padding": 8, "minHeight": 48, "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "album", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{album}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "share", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Share", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "addToPlaylist", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1.5,
+                  "children": [
+                    {"type": "text", "text": "Add to list", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "jam", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Jam", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1.5,
+                  "children": [
+                    {"type": "text", "text": "Track menu", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "page:terminal", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1, "color": "#12{$scheme}",
+                  "children": [
+                    {"type": "text", "text": "> Terminal", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "settings", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#66{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Settings", "textSize": 13}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
