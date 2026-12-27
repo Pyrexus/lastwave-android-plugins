@@ -1,0 +1,55 @@
+// A radial magnetic field. Short teeth follow the highs between the long
+// bass-driven spines. Each tooth has a lit face and a shadow face.
+uniform float2 resolution;
+layout(color) uniform half4 accent;
+uniform float groundR, groundG, groundB;
+uniform float film;
+uniform float gain;
+uniform float time;
+uniform float bass, mid, treble;
+uniform float2 touch;
+
+half4 main(float2 pixel) {
+    float scale = max(1.0, min(resolution.x, resolution.y));
+    float2 p = (pixel - resolution * 0.5) * (2.0 / scale);
+    float r = length(p);
+    float3 ground = float3(groundR, groundG, groundB) / 255.0;
+    if (r >= 1.0) return half4(ground, 1.0);
+    float aa = 1.8 / scale;
+    float low = gain * bass;
+    float high = gain * treble;
+    float t = time * 0.32;
+    float a = atan(p.y, p.x + 0.00001);
+    float pole = 0.0;
+    if (touch.x >= 0.0 && touch.y >= 0.0 && touch.x <= resolution.x && touch.y <= resolution.y) {
+        float2 d = 2.0 * (touch - pixel) / scale;
+        pole = exp(-4.2 * dot(d, d));
+    }
+    float core = 0.396 + 0.012 * low;
+    if (r < core - aa) return half4(0.0);
+    float spin = a + t * 0.16;
+    float warp = 0.28 * sin(5.0 * spin + t) + 0.17 * sin(9.0 * spin - 2.0 * t);
+    float wave = spin * 36.0 + warp + (r - 0.46) * 3.6;
+    float teeth = 0.5 + 0.5 * cos(wave);
+    float valley = 0.5 - 0.5 * cos(wave * 0.5);
+    float energy = 0.5 + 0.5 * sin(7.0 * spin - t + 1.3 * mid * gain);
+    float size = 0.16 + 0.09 * energy + 0.095 * low + 0.125 * pole;
+    float tip = min(0.974, 0.569 + size * teeth * teeth * (0.63 + 0.37 * valley) + 0.049 * high);
+    float u = clamp((r - 0.465) / max(0.02, tip - 0.465), 0.0, 1.0);
+    float bevel = abs(sin(wave * 0.5));
+    float env = sin(a * 3.0 + 1.3 * t + 1.6 * bevel + 4.0 * u);
+    float line = 1.0 - smoothstep(0.0, 0.18, abs(env - 0.25));
+    float gleam = max(0.0, sin(wave + u * 1.15)) * smoothstep(-0.66, 0.62, env);
+    float faceting = (0.06 + 0.62 * gleam + 0.60 * line + 0.26 * u) * (0.52 + 0.48 * teeth);
+    float3 tint = mix(float3(0.94, 0.96, 1.0), accent.rgb, 0.62);
+    if (film > 0.5) tint = 0.63 + 0.37 * cos(float3(0.0, 2.1, 4.2) + 3.0 * a + t + 2.0 * u);
+    float3 steel = faceting * tint + 0.3 * pow(u, 6.0);
+    float ring = r - core;
+    float collar = 0.24 + 0.21 * sin(3.0 * a - t) + 0.55 * exp(-abs(ring - 0.022) * 105.0);
+    steel = mix(tint * collar, steel, smoothstep(0.04, 0.082, ring));
+    steel += tint * (0.72 * exp(-abs(ring - 0.004) * 260.0) + 0.33 * exp(-abs(ring - 0.045) * 210.0));
+    float3 floorColor = mix(ground, accent.rgb, 0.11 * exp(-max(0.0, r - tip) * 20.0));
+    float mask = 1.0 - smoothstep(tip - aa * 2.8, tip + aa * 2.8, r);
+    float alpha = smoothstep(-aa, aa, ring);
+    return half4(mix(floorColor, min(steel, float3(1.0)), mask) * alpha, alpha);
+}

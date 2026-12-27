@@ -1,0 +1,95 @@
+// A liquid annulus with an open centre over the real sleeve. Distances and
+// their gradients travel together, including through a droplet's meniscus.
+uniform float2 resolution;
+layout(color) uniform half4 accent;
+uniform float groundR, groundG, groundB;
+uniform float film;
+uniform float gain;
+uniform float time;
+uniform float bass, mid, treble;
+uniform float2 touch;
+
+float3 joinDrop(float3 body, float2 d, float radius) {
+    float r = max(length(d), 0.0001);
+    float edge = r - radius;
+    float k = 0.080;
+    float h = clamp(0.5 + 0.5 * (body.x - edge) / k, 0.0, 1.0);
+    return mix(body, float3(edge, d / r), h) - float3(k * h * (1.0 - h), 0.0, 0.0);
+}
+
+// Reflections of a horizon, a softbox and two narrow strips of light.
+float3 reflectStudio(float3 n, float2 p, float t) {
+    float3 ray = reflect(float3(0.0, 0.0, -1.0), n);
+    float y = ray.y + 0.19 * ray.x + 0.18 * sin(3.6 * ray.x + t + p.x);
+    float horizon = 1.0 - smoothstep(-0.03, 0.012, y);
+    float field = mix(0.055, 0.41 + 0.26 * ray.z, horizon);
+    field += 0.85 * exp(-abs(y + 0.06) * 17.0);
+    field += 0.38 * exp(-abs(y - 0.67) * 6.5);
+    float strip = abs(ray.x - 0.18 * ray.y + 0.55);
+    float softbox = 1.0 - smoothstep(0.115, 0.156, strip);
+    field += softbox * smoothstep(-0.7, 0.45, ray.z) * 0.82;
+    field += 0.52 * exp(-abs(ray.x + 0.22 * ray.y - 0.78) * 45.0);
+    field += 0.3 * pow(max(0.0, 1.0 - n.z), 3.0);
+    float3 alloy = mix(float3(0.82, 0.88, 0.96), accent.rgb, 0.50);
+    if (film > 0.5) {
+        alloy = 0.68 + 0.32 * cos(float3(0.0, 2.1, 4.2) + 7.0 * n.z + 3.0 * p.y + t);
+    }
+    return mix(alloy, float3(1.0), smoothstep(0.72, 1.35, field)) * field;
+}
+
+half4 main(float2 pixel) {
+    float scale = max(1.0, min(resolution.x, resolution.y));
+    float2 p = (pixel - 0.5 * resolution) * (2.0 / scale);
+    float3 ground = float3(groundR, groundG, groundB) / 255.0;
+    float r = length(p);
+    if (r > 1.0) return half4(ground, 1.0);
+    if (r < 0.40) return half4(0.0);
+    float aa = 1.55 / scale;
+    float2 radial = p / r;
+    float2 tangent = float2(-radial.y, radial.x);
+    float a = atan(p.y, p.x + 0.00001);
+    float t = time * 0.56;
+    float low = bass * gain;
+    float high = treble * gain;
+    float x = 3.0 * a + t;
+    float y = 5.0 * a - 1.31 * t;
+    float z = 9.0 * a + 1.7 * t;
+    float sway = 0.046 * sin(x) + 0.028 * cos(y) + 0.012 * sin(z);
+    float slope = 0.138 * cos(x) - 0.14 * sin(y) + 0.108 * cos(z);
+    float pinch = 0.0;
+    if (touch.x >= 0.0 && touch.y >= 0.0 && touch.x < resolution.x && touch.y < resolution.y) {
+        float2 finger = (touch - 0.5 * resolution) * (2.0 / scale);
+        float2 delta = finger - radial * 0.78;
+        pinch = 0.072 * exp(-7.5 * dot(delta, delta));
+    }
+    float centre = 0.684 + sway * 0.67 + 0.018 * low + pinch * 0.48;
+    // Roll off the outer radius under combined touch and bass peaks.
+    float radius = 0.132 + sway * 0.44 + 0.039 * low + pinch * 0.52;
+    float over = max(centre + radius - 0.935, 0.0);
+    radius -= over * over / (0.031 + over);
+    float direction = sign(r - centre);
+    float2 gradient = radial * direction - tangent * (0.44 + 0.67 * direction) * slope / r;
+    float3 body = float3(abs(r - centre) - radius, gradient);
+    // The smaller satellites exchange mass with the rim as the current turns.
+    float u = 0.65 * t;
+    float2 orbit = float2(cos(u), sin(u));
+    body = joinDrop(body, p - orbit * (0.852 + 0.029 * sin(t)), 0.070 + 0.016 * low);
+    body = joinDrop(body, p + orbit * 0.905, 0.041 + 0.017 * high);
+    float2 pair = float2(-orbit.y, orbit.x);
+    body = joinDrop(body, p - pair * 0.926, 0.029 + 0.015 * high);
+    body = joinDrop(body, p + pair * (0.88 + 0.04 * cos(2.0 * t)), 0.063);
+    float shadow = exp(-max(body.x, 0.0) * 27.0) * (1.0 - smoothstep(0.974, 1.0, r));
+    float3 floorColor = mix(ground, accent.rgb, 0.075 * shadow);
+    float outside = step(centre, r);
+    float alpha = mix(0.52 * shadow, 1.0, outside);
+    float3 base = mix(float3(0.0), floorColor, outside) * alpha;
+    if (body.x >= aa) return half4(base, alpha);
+    float width = mix(radius, 0.075, smoothstep(0.845, 0.91, r));
+    float s = clamp(1.0 + body.x / width, 0.0, 1.0);
+    float ripple = 0.06 * sin(8.0 * a - 2.0 * t) + (0.015 + high * 0.04) * sin(31.0 * a + 3.0 * t);
+    float2 xy = s * body.yz + tangent * ripple + radial * (0.054 + 0.05 * mid * gain) * sin(23.0 * r + x);
+    float3 normal = normalize(float3(xy, sqrt(max(0.0005, 1.0 - s * s))));
+    float3 metal = reflectStudio(normal, p, t + 0.2 * high);
+    float mask = 1.0 - smoothstep(-aa, aa, body.x);
+    return half4(mix(base, min(metal, float3(1.0)), mask), mix(alpha, 1.0, mask));
+}
