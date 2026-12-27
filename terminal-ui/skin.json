@@ -37,6 +37,13 @@
   "startup": {"lines": ["> lastwave", "  ~/music"], "cursor": true, "seconds": 1.1, "letterMs": 27, "size": 17, "font": "fonts/DMMono-Medium.ttf"},
   "settings": [
     {
+      "id": "lyrics", "type": "choice", "name": "Lyrics page", "group": "Playback", "default": "terminal",
+      "choices": [
+        {"id": "terminal", "name": "Prompt"},
+        {"id": "app", "name": "LastWave", "patch": {"theme": {"lyrics": null}}}
+      ]
+    },
+    {
       "id": "scheme", "name": "Color scheme",
       "description": "Changes the whole interface, including every player. Paper, One Half Light and Tango Light use light backgrounds.",
       "type": "choice", "group": "Display", "default": "70F1C0",
@@ -377,6 +384,8 @@
         {"type": "tabs", "setting": "pages"},
         {"type": "text", "text": "Search", "size": 13},
         {"type": "tabs", "setting": "searchview"},
+        {"type": "text", "text": "Lyrics", "size": 13},
+        {"type": "tabs", "setting": "lyrics"},
         {"type": "text", "text": "Queue", "size": 13},
         {"type": "tabs", "setting": "queue"},
         {"type": "text", "text": "Feedback", "size": 13},
@@ -678,7 +687,12 @@
         "id": "platter", "name": "Platter · vinyl dial", "values": {"face": "platter"},
         "patch": {"artwork": {"shape": "circle", "spin": "$spin", "spinSeconds": 24, "shader": "shaders/platter.agsl"}}
       },
-      {"id": "spool", "name": "Spool · cassette", "values": {"face": "spool"}}
+      {"id": "spool", "name": "Spool · cassette", "values": {"face": "spool"}},
+      {
+        "id": "scope", "name": "Scope · live spectrum", "values": {"face": "scope"},
+        "patch": {"visualizer": {"style": "dots", "height": 52, "thickness": 0.62}}
+      },
+      {"id": "script", "name": "Script · live lyrics", "values": {"face": "script"}}
     ],
     "menu": [
       {"title": "Audio controls", "action": "sheet:console"},
@@ -773,6 +787,24 @@
                   {"type": "shader", "shader": {"file": "shaders/spool.agsl", "animated": true}, "width": 1, "height": 1}
                 ],
                 "when": "$face=spool"
+              },
+              {
+                "type": "stack", "borderWidth": 1, "borderColor": "#66{$scheme}", "width": 1, "height": 0.36, "maxHeight": 320,
+                "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "equalizer",
+                "children": [
+                  {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/scope.agsl", "animated": true, "beat": true}},
+                  {"type": "visualizer", "width": 1, "alpha": 0.52, "height": 0.07}
+                ],
+                "when": "$face=scope"
+              },
+              {
+                "type": "lyrics", "shrink": true, "width": 1, "height": 0.52, "maxHeight": 625,
+                "lyrics": {
+                  "textSize": 20, "weight": 500, "align": "start", "gap": 14, "anchor": 0.4, "fade": 0.075, "seek": true,
+                  "transition": 240, "past": {"opacity": 0.74}, "next": {"opacity": 0.84}, "current": {"color": "$scheme"},
+                  "subLineSize": 14, "words": true
+                },
+                "when": "$face=script"
               },
               {"type": "spacer"},
               {
@@ -960,6 +992,24 @@
               {"type": "shader", "shader": {"file": "shaders/spool.agsl", "animated": true}, "width": 1, "height": 1}
             ],
             "when": "$face=spool"
+          },
+          {
+            "type": "stack", "borderWidth": 1, "borderColor": "#66{$scheme}", "width": 1, "height": 0.7, "maxHeight": 320,
+            "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "equalizer",
+            "children": [
+              {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/scope.agsl", "animated": true, "beat": true}},
+              {"type": "visualizer", "width": 1, "alpha": 0.52, "height": 0.07}
+            ],
+            "when": "$face=scope"
+          },
+          {
+            "type": "lyrics", "shrink": true, "width": 1, "height": 0.7, "maxHeight": 625,
+            "lyrics": {
+              "textSize": 20, "weight": 500, "align": "start", "gap": 14, "anchor": 0.4, "fade": 0.075, "seek": true,
+              "transition": 240, "past": {"opacity": 0.74}, "next": {"opacity": 0.84}, "current": {"color": "$scheme"},
+              "subLineSize": 14, "words": true
+            },
+            "when": "$face=script"
           },
           {"type": "spacer"}
         ]
