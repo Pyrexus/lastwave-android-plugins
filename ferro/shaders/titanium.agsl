@@ -1,6 +1,7 @@
 // Rounded billet with a milled recess, countersunk fasteners and three
 // independent LED ladders cut into the bottom rail. No cover sampling.
 uniform float2 resolution;
+uniform float2 touch;
 layout(color) uniform half4 accent;
 uniform float groundR, groundG, groundB;
 uniform float film;
@@ -31,6 +32,11 @@ half4 main(float2 pixel) {
     if (film > 0.5) steel = 0.70 + 0.30 * cos(float3(0.0, 2.1, 4.2) + 2.8 * u);
     float grain = fract(sin(floor(pixel.y * 0.72) * 12.27) * 1729.0) - 0.5;
     float light = 0.56 + 0.23 * cos(3.4 * u) + 0.12 * sin(u * 7.0) + 0.088 * grain;
+    // Sweep a narrow specular reflection along the brushed rails.
+    if (touch.x >= 0.0 && touch.x <= resolution.x && touch.y >= 0.0 && touch.y <= resolution.y) {
+        float2 d = (pixel - touch) / scale;
+        light += 0.62 * exp(-abs(d.x - d.y * 0.37) * 24.0 - 2.9 * abs(d.y));
+    }
     float3 body = steel * light;
     float shine = smoothstep(-0.5, 0.62, p.x - p.y);
     body = mix(body, steel * 0.18, strokeAt(edge + 0.021, 0.007, aa));

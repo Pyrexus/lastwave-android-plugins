@@ -1,6 +1,7 @@
 // A liquid bridge around the host's seek thumb. The native knob and bar
 // underneath stay visible while seeking or if the renderer is unavailable.
 uniform float2 resolution;
+uniform float2 touch;
 uniform float progress;
 uniform float time;
 uniform float bass;
@@ -8,6 +9,9 @@ uniform float gain;
 layout(color) uniform half4 accent;
 
 half4 main(float2 p) {
+    // Progress is committed on release. Let the host draw its own live
+    // preview while a finger is holding the bar, without a second thumb.
+    if (touch.x >= 0.0 && touch.x <= resolution.x && touch.y >= 0.0 && touch.y <= resolution.y) return half4(0.0);
     // The touch target is 48 dp high. LastWave insets the knob by 1.5 strokes.
     float unit = 48.0 / max(1.0, resolution.y);
     float span = max(0.0, resolution.x * unit - 15.0);
@@ -19,7 +23,7 @@ half4 main(float2 p) {
     float wave = 0.48 * sin(phase) + 0.31 * sin(1.73 * phase);
     float width = 2.9 + wave * (0.54 + 0.58 * bass * gain);
     float head = q.x - stopX;
-    float neck = exp(-abs(head) * 0.083);
+    float neck = exp(min(0.0, head) * 0.083);
     float radius = width + (7.2 - width) * neck;
     float2 delta = float2(q.x - clamp(q.x, 0.0, stopX), q.y);
     float dist = length(delta) - radius;

@@ -434,8 +434,8 @@
         {"type": "heading", "text": "Player style", "size": 20},
         {"type": "styles"},
         {"type": "text", "text": "Pull the metal toward your finger. Tap to reveal the full cover.", "size": 14, "when": "$face=mercury"},
-        {"type": "text", "text": "The outer dial marks your progress. The disk moves with the music.", "size": 14, "when": "$face=horizon"},
-        {"type": "text", "text": "The three meters follow bass, midrange and treble from left to right.", "size": 14, "when": "$face=titanium"},
+        {"type": "text", "text": "Touch to tilt the disk. The outer dial tracks the song.", "size": 14, "when": "$face=horizon"},
+        {"type": "text", "text": "Slide a highlight over the frame. The meters show bass, midrange and treble.", "size": 14, "when": "$face=titanium"},
         {"type": "text", "text": "Follow the lyrics below the glass. Refraction needs Android 13 or later.", "size": 14, "when": "$face=glass"},
         {"type": "text", "text": "Touch the magnetic crown to stretch its spines.", "size": 14, "when": "$face=singularity"},
         {"type": "divider", "color": "#40{$finish}"},
@@ -1002,7 +1002,6 @@
                   {"type": "text", "text": "{qualityname}", "textSize": 13, "weight": 1, "bold": true, "color": "$finish"}
                 ]
               },
-              {"type": "button", "action": "best_part", "size": 37, "when": "bestpart", "color": "$finish"},
               {
                 "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "padding": 6,
                 "children": [
@@ -1152,7 +1151,7 @@
             ]
           },
           {
-            "type": "row", "width": 1, "gap": 13,
+            "type": "row", "width": 1, "gap": 7,
             "children": [
               {
                 "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
@@ -1169,6 +1168,7 @@
                   {"type": "text", "text": "End of queue", "textSize": 14, "width": 1, "align": "start", "when": "!hasnext", "alpha": 0.84}
                 ]
               },
+              {"type": "button", "action": "best_part", "size": 37, "when": "bestpart", "color": "$finish"},
               {"type": "button", "action": "like", "size": 41, "on": {"like": "press"}}
             ]
           }
@@ -1648,7 +1648,7 @@
                   "borderWidth": 1, "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"],
                   "angle": 26, "when": "$motion=true",
                   "children": [
-                    {"type": "text", "text": "Motion on", "textSize": 14, "bold": true}
+                    {"type": "text", "text": "Stop motion", "textSize": 14, "bold": true}
                   ]
                 },
                 {
@@ -1656,7 +1656,7 @@
                   "borderWidth": 1, "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"],
                   "angle": 26, "when": "$motion=false",
                   "children": [
-                    {"type": "text", "text": "Motion off", "textSize": 14, "bold": true}
+                    {"type": "text", "text": "Start motion", "textSize": 14, "bold": true}
                   ]
                 },
                 {

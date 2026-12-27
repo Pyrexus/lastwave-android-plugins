@@ -1,6 +1,7 @@
 // Black Hole. The back half of the disk bends above the cover while
 // the near half passes in front. The point on the outer dial keeps track time.
 uniform float2 resolution;
+uniform float2 touch;
 layout(color) uniform half4 accent;
 uniform float groundR, groundG, groundB;
 uniform float film;
@@ -24,7 +25,13 @@ half4 main(float2 pixel) {
     float low = gain * bass;
     float high = gain * treble;
     float aperture = 0.508 + 0.016 * low;
-    float2 q = float2(0.974 * p.x - 0.225 * p.y, 0.225 * p.x + 0.974 * p.y);
+    // Move the orbital plane under a finger without rotating the clock.
+    float tilt = 0.227;
+    if (touch.x >= 0.0 && touch.x <= resolution.x && touch.y >= 0.0 && touch.y <= resolution.y) {
+        tilt += 0.62 * (touch.y / scale - 0.5);
+    }
+    float2 axis = float2(cos(tilt), sin(tilt));
+    float2 q = float2(axis.x * p.x - axis.y * p.y, axis.y * p.x + axis.x * p.y);
     float dist = r - aperture;
     float3 tint = mix(accent.rgb, float3(0.80, 0.87, 1.0), 0.31);
     float3 shade = mix(ground, float3(0.008, 0.014, 0.029), 0.93);
