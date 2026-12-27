@@ -1,0 +1,67 @@
+// Black Hole. The back half of the disk bends above the cover while
+// the near half passes in front. The point on the outer dial keeps track time.
+uniform float2 resolution;
+layout(color) uniform half4 accent;
+uniform float groundR, groundG, groundB;
+uniform float film;
+uniform float gain;
+uniform float time;
+uniform float bass, mid, treble;
+uniform float progress;
+
+float band(float distanceFromLine, float width) {
+    return exp(-abs(distanceFromLine) / width);
+}
+
+half4 main(float2 pixel) {
+    float scale = max(min(resolution.x, resolution.y), 1.0);
+    float2 p = (pixel - resolution * 0.5) * (2.0 / scale);
+    float3 ground = float3(groundR, groundG, groundB) / 255.0;
+    float r = length(p);
+    if (r > 1.0) return half4(ground, 1.0);
+    float aa = 1.6 / scale;
+    float t = time * 0.55;
+    float low = gain * bass;
+    float high = gain * treble;
+    float aperture = 0.508 + 0.016 * low;
+    float2 q = float2(0.974 * p.x - 0.225 * p.y, 0.225 * p.x + 0.974 * p.y);
+    float dist = r - aperture;
+    float3 tint = mix(accent.rgb, float3(0.80, 0.87, 1.0), 0.31);
+    float3 shade = mix(ground, float3(0.008, 0.014, 0.029), 0.93);
+    float3 space = mix(shade, ground, smoothstep(0.55, 0.998, r));
+    float azimuth = atan(q.y, q.x + 0.00001);
+    // Accretion disk in a tilted plane. The dark edge is a second, thinner orbit.
+    float bend = 0.106 + 0.055 * (1.0 - q.x * q.x);
+    float ellipse = length(float2(q.x, q.y / bend));
+    float frontArc = (ellipse - 0.827) * 0.19;
+    float rearArc = length(float2(q.x * 0.866, q.y - 0.058)) - 0.638;
+    float plane = mix(rearArc, frontArc, smoothstep(-0.065, 0.05, q.y));
+    float edge = 1.0 - smoothstep(0.85, 0.99, r);
+    float w = 0.021 + 0.013 * low;
+    float stream = sin(plane * 238.0 + 4.0 * azimuth + t * 3.7);
+    float layers = 0.55 + 0.30 * stream + 0.15 * sin(plane * 486.0 - 8.0 * azimuth + t);
+    float intensity = (0.82 - q.x * 0.55) * edge;
+    float disk = (band(plane, w * 1.85) * layers + band(plane, aa + 0.002)) * intensity;
+    disk += 0.35 * band(plane + 0.046, aa + 0.0008) * intensity;
+    float corona = band(dist - 0.011, 0.030 + 0.01 * low);
+    float shine = 0.5 + 0.5 * sin(azimuth * 3.0 + time * 0.93 + 0.35 * gain * mid);
+    float rim = band(dist - 0.014, aa + 0.002) + 0.50 * band(dist - 0.058, aa);
+    float3 light = mix(tint, float3(0.94, 0.97, 1.0), shine * 0.84);
+    if (film > 0.5) light = 0.65 + 0.35 * cos(float3(0.3, 2.4, 4.5) + 2.0 * azimuth + t);
+    float3 gas = light * (disk + corona * (0.36 + high * 0.21) + rim * (0.54 + shine * 0.48));
+    // Clockwise, from twelve. Every fifth index is longer.
+    float2 dial = float2(p.x, -p.y);
+    float phase = fract(atan(dial.x, dial.y + 0.00001) * 0.15915494 + 1.0);
+    float tick = abs(fract(phase * 60.0 + 0.5) - 0.5);
+    float major = 1.0 - step(0.10, abs(fract(phase * 12.0 + 0.5) - 0.5));
+    float scaleMark = (1.0 - smoothstep(0.028, 0.084, tick)) * (1.0 - smoothstep(0.009, 0.013, abs(r - 0.902) - 0.009 * major));
+    float pointerAngle = progress * 6.283185;
+    float d = length(p - 0.902 * float2(sin(pointerAngle), -cos(pointerAngle)));
+    float3 dialInk = mix(accent.rgb, float3(1.0), 0.19 * (1.0 - ground.r));
+    space = mix(space, dialInk, scaleMark * mix(0.23, 0.90, step(phase, progress)));
+    space = mix(space, dialInk, 1.0 - smoothstep(0.011, 0.016, d));
+    float alpha = smoothstep(-aa, aa, dist);
+    float glow = clamp(disk + 0.14 * corona, 0.0, 1.0);
+    alpha = mix(alpha, 1.0, glow);
+    return half4(min(space * alpha + gas, float3(alpha)), alpha);
+}
