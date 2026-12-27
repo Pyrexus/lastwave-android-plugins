@@ -189,7 +189,7 @@
       "description": "The palette button on a Terminal page opens LastWave’s full view, including playlist editing and filters."
     },
     {
-      "id": "searchview", "type": "choice", "name": "Search results", "group": "Navigation", "default": "full",
+      "id": "searchview", "type": "choice", "name": "Search results", "group": "Navigation", "default": "list",
       "choices": [
         {"id": "full", "name": "LastWave"},
         {"id": "list", "name": "Terminal lists"}
@@ -272,12 +272,7 @@
           "type": "row", "gap": 8,
           "blocks": [
             {"type": "card", "go": "settings", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Settings", "size": 14, "align": "center"}]},
-            {
-              "type": "card", "go": "page:terminal", "corner": 0, "padding": 14,
-              "blocks": [
-                {"type": "heading", "text": "> Terminal", "size": 14, "align": "center"}
-              ]
-            }
+            {"type": "card", "go": "skins", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Skins", "size": 14, "align": "center"}]}
           ]
         }
       ]
@@ -320,13 +315,15 @@
         {"type": "songs", "source": "results", "corner": 0, "covers": false},
         {"type": "albums", "source": "results", "corner": 0, "covers": true},
         {"type": "artists", "source": "results", "corner": 0, "covers": true},
-        {"type": "playlists", "source": "results", "corner": 0, "covers": true}
+        {"type": "playlists", "source": "results", "corner": 0, "covers": true},
+        {"type": "text", "size": 12, "text": "Use the palette button for full search and filters."}
       ]
     },
     {
       "id": "artist", "replace": "artist", "title": "~/artist", "when": "$pages=console",
       "blocks": [
         {"type": "header", "corner": 0, "height": 156, "align": "start"},
+        {"type": "divider", "color": "#66{$scheme}"},
         {"type": "bio"},
         {"type": "songs", "source": "this", "corner": 0, "text": "~/tracks", "covers": false},
         {"type": "albums", "source": "this", "corner": 0, "text": "~/albums", "layout": "row", "height": 116, "gap": 12},
@@ -647,6 +644,32 @@
               "type": "row", "width": 1, "gap": 6,
               "children": [
                 {
+                  "type": "stack", "action": "radio", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Radio", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "download", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Download", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "search:{artist}", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Search", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
                   "type": "stack", "action": "page:terminal", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
                   "borderColor": "#A3{$scheme}", "weight": 1, "color": "#12{$scheme}",
                   "children": [
@@ -859,7 +882,7 @@
         "type": "scroll", "width": 0.92, "height": 0.98, "maxWidth": 576, "maxHeight": 1120,
         "children": [
           {
-            "type": "column", "width": 1, "height": 0.973, "minHeight": 504, "maxHeight": 1120, "gap": 6,
+            "type": "column", "width": 1, "height": 0.973, "minHeight": 516, "maxHeight": 1120, "gap": 6,
             "children": [
               {
                 "type": "row", "width": 1, "gap": 9,
@@ -877,7 +900,7 @@
                       {
                         "type": "row", "width": 1, "arrange": "start",
                         "children": [
-                          {"type": "text", "text": "lw / {$face}", "textSize": 14, "align": "start", "color": "$scheme", "bold": true},
+                          {"type": "text", "text": "lw / {$face}", "textSize": 13, "align": "start", "color": "$scheme", "bold": true},
                           {"type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=quiet"},
                           {
                             "type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=pulse",
@@ -902,11 +925,18 @@
                 ]
               },
               {
-                "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
-                "enter": {"animation": "load", "eachSong": true}, "when": "$face=script",
+                "type": "row", "width": 1, "when": "$face=script", "gap": 6,
                 "children": [
-                  {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
-                  {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                  {
+                    "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
+                    "enter": {"animation": "load", "eachSong": true},
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
+                      {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                    ],
+                    "weight": 1
+                  },
+                  {"type": "button", "action": "lyricsOptions", "size": 34, "color": "$scheme"}
                 ]
               },
               {
@@ -972,7 +1002,7 @@
                   {
                     "type": "row", "align": "start", "arrange": "between", "width": 1, "height": 1, "padding": 10,
                     "children": [
-                      {"type": "text", "text": "LO / MID / HI", "color": "$scheme", "textSize": 11},
+                      {"type": "text", "text": "LO MID HI", "color": "$scheme", "textSize": 11, "weight": 1, "align": "start"},
                       {"type": "text", "text": "{percent}%", "textSize": 11}
                     ]
                   }
@@ -1023,7 +1053,7 @@
                   {
                     "type": "stack", "weight": 1, "action": "quality", "minHeight": 48, "when": "quality", "arrange": "start",
                     "children": [
-                      {"type": "text", "text": "[{quality}]", "textSize": 12, "align": "start", "width": 1, "color": "$scheme"}
+                      {"type": "text", "text": "{quality}", "textSize": 12, "align": "start", "width": 1, "color": "$scheme"}
                     ]
                   },
                   {
@@ -1054,7 +1084,22 @@
                 "type": "row", "width": 1, "gap": 10,
                 "children": [
                   {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
-                  {"type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
+                  {
+                    "type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme",
+                    "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=glyph"
+                  },
+                  {
+                    "type": "progress", "style": "segments", "steps": 36, "thickness": 14, "color": "$scheme",
+                    "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=scope"
+                  },
+                  {
+                    "type": "progress", "style": "dots", "steps": 28, "thickness": 6, "color": "$scheme", "track": "#36{$scheme}",
+                    "weight": 1, "seek": true, "when": "$face=platter"
+                  },
+                  {
+                    "type": "progress", "style": "knob", "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "weight": 1,
+                    "seek": true, "when": "$face=script"
+                  },
                   {"type": "text", "text": "{duration}", "textSize": 12, "alpha": 0.84}
                 ],
                 "when": "$face!=spool"
@@ -1062,7 +1107,22 @@
               {
                 "type": "row", "width": 1, "gap": 5,
                 "children": [
-                  {"type": "button", "action": "shuffle", "size": 36},
+                  {
+                    "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                        "when": "!shuffle"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                        "when": "shuffle", "color": "$scheme"
+                      },
+                      {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "shuffle"}
+                    ]
+                  },
                   {
                     "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
                     "borderColor": "#A3{$scheme}", "weight": 1.1,
@@ -1094,15 +1154,26 @@
                       {"type": "vector", "path": "M19 5H21V19H19ZM18 12L11 5V19ZM10 12L3 5V19Z"}
                     ]
                   },
-                  {"type": "button", "action": "repeat", "size": 36}
+                  {
+                    "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z", "when": "!repeat"},
+                      {
+                        "type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z",
+                        "when": "repeat", "color": "$scheme"
+                      },
+                      {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "repeat"},
+                      {"type": "vector", "path": "M10 10L12 8H13V15H11V11H10Z", "color": "$scheme", "when": "repeatone"}
+                    ]
+                  }
                 ]
               },
               {
                 "type": "row", "width": 1, "gap": 10,
                 "children": [
                   {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
-                  {"type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
-                  {"type": "text", "text": "{duration}", "textSize": 12, "alpha": 0.84}
+                  {"type": "progress", "style": "segments", "steps": 30, "thickness": 12, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
+                  {"type": "text", "text": "−{left}", "textSize": 12, "alpha": 0.84}
                 ],
                 "when": "$face=spool"
               },
@@ -1119,7 +1190,7 @@
                   {
                     "type": "column", "width": 1, "weight": 1, "align": "start", "minHeight": 48, "action": "queue", "gap": 1,
                     "children": [
-                      {"type": "text", "text": "queue  {index}/{count}", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "bold": true},
+                      {"type": "text", "text": "queue {index}/{count}", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "bold": true},
                       {"type": "text", "text": "> {nexttitle}", "textSize": 12, "align": "start", "width": 1, "when": "hasnext"},
                       {"type": "text", "text": "end of queue", "textSize": 12, "align": "start", "width": 1, "alpha": 0.8, "when": "!hasnext"}
                     ]
@@ -1134,10 +1205,10 @@
     ],
     "landscape": [
       {
-        "type": "column", "width": 0.378, "x": 0.233, "height": 0.94, "maxHeight": 650, "maxWidth": 520, "gap": 4,
+        "type": "column", "width": 0.394, "x": 0.22, "height": 0.94, "maxHeight": 650, "maxWidth": 520, "gap": 4,
         "children": [
           {
-            "type": "row", "width": 1, "gap": 9,
+            "type": "row", "width": 1, "gap": 6,
             "children": [
               {
                 "type": "stack", "action": "collapse", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
@@ -1152,7 +1223,7 @@
                   {
                     "type": "row", "width": 1, "arrange": "start",
                     "children": [
-                      {"type": "text", "text": "lw / {$face}", "textSize": 14, "align": "start", "color": "$scheme", "bold": true},
+                      {"type": "text", "text": "{$face}", "textSize": 13, "align": "start", "color": "$scheme", "bold": true},
                       {"type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=quiet"},
                       {
                         "type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=pulse",
@@ -1166,7 +1237,6 @@
                   {"type": "text", "text": "paused", "textSize": 11, "align": "start", "width": 1, "alpha": 0.8, "when": ["paused", "!buffering"]}
                 ]
               },
-              {"type": "button", "action": "bestPart", "size": 36, "when": "bestpart", "color": "$scheme"},
               {
                 "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
                 "borderColor": "#A3{$scheme}",
@@ -1225,7 +1295,7 @@
               {
                 "type": "row", "align": "start", "arrange": "between", "width": 1, "height": 1, "padding": 10,
                 "children": [
-                  {"type": "text", "text": "LO / MID / HI", "color": "$scheme", "textSize": 11},
+                  {"type": "text", "text": "LO MID HI", "color": "$scheme", "textSize": 11, "weight": 1, "align": "start"},
                   {"type": "text", "text": "{percent}%", "textSize": 11}
                 ]
               }
@@ -1245,14 +1315,21 @@
         ]
       },
       {
-        "type": "scroll", "x": 0.703, "width": 0.516, "height": 0.94, "maxWidth": 580, "gap": 6,
+        "type": "scroll", "x": 0.708, "width": 0.538, "height": 0.94, "maxWidth": 580, "gap": 6,
         "children": [
           {
-            "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
-            "enter": {"animation": "load", "eachSong": true},
+            "type": "row", "width": 1, "gap": 6,
             "children": [
-              {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
-              {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+              {
+                "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
+                "enter": {"animation": "load", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
+                  {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                ],
+                "weight": 1
+              },
+              {"type": "button", "action": "bestPart", "size": 36, "when": "bestpart", "color": "$scheme"}
             ]
           },
           {
@@ -1261,7 +1338,7 @@
               {
                 "type": "stack", "weight": 1, "action": "quality", "minHeight": 48, "when": "quality", "arrange": "start",
                 "children": [
-                  {"type": "text", "text": "[{quality}]", "textSize": 12, "align": "start", "width": 1, "color": "$scheme"}
+                  {"type": "text", "text": "{quality}", "textSize": 12, "align": "start", "width": 1, "color": "$scheme"}
                 ]
               },
               {
@@ -1292,7 +1369,22 @@
             "type": "row", "width": 1, "gap": 10,
             "children": [
               {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
-              {"type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
+              {
+                "type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme",
+                "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=glyph"
+              },
+              {
+                "type": "progress", "style": "segments", "steps": 36, "thickness": 14, "color": "$scheme",
+                "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=scope"
+              },
+              {
+                "type": "progress", "style": "dots", "steps": 28, "thickness": 6, "color": "$scheme", "track": "#36{$scheme}",
+                "weight": 1, "seek": true, "when": "$face=platter"
+              },
+              {
+                "type": "progress", "style": "knob", "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "weight": 1,
+                "seek": true, "when": "$face=script"
+              },
               {"type": "text", "text": "{duration}", "textSize": 12, "alpha": 0.84}
             ],
             "when": "$face!=spool"
@@ -1300,7 +1392,22 @@
           {
             "type": "row", "width": 1, "gap": 5,
             "children": [
-              {"type": "button", "action": "shuffle", "size": 36},
+              {
+                "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                    "when": "!shuffle"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                    "when": "shuffle", "color": "$scheme"
+                  },
+                  {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "shuffle"}
+                ]
+              },
               {
                 "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
                 "borderColor": "#A3{$scheme}", "weight": 1.1,
@@ -1332,15 +1439,26 @@
                   {"type": "vector", "path": "M19 5H21V19H19ZM18 12L11 5V19ZM10 12L3 5V19Z"}
                 ]
               },
-              {"type": "button", "action": "repeat", "size": 36}
+              {
+                "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {"type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z", "when": "!repeat"},
+                  {
+                    "type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z",
+                    "when": "repeat", "color": "$scheme"
+                  },
+                  {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "repeat"},
+                  {"type": "vector", "path": "M10 10L12 8H13V15H11V11H10Z", "color": "$scheme", "when": "repeatone"}
+                ]
+              }
             ]
           },
           {
             "type": "row", "width": 1, "gap": 10,
             "children": [
               {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
-              {"type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
-              {"type": "text", "text": "{duration}", "textSize": 12, "alpha": 0.84}
+              {"type": "progress", "style": "segments", "steps": 30, "thickness": 12, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
+              {"type": "text", "text": "−{left}", "textSize": 12, "alpha": 0.84}
             ],
             "when": "$face=spool"
           },
@@ -1357,7 +1475,7 @@
               {
                 "type": "column", "width": 1, "weight": 1, "align": "start", "minHeight": 48, "action": "queue", "gap": 1,
                 "children": [
-                  {"type": "text", "text": "queue  {index}/{count}", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "bold": true},
+                  {"type": "text", "text": "queue {index}/{count}", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "bold": true},
                   {"type": "text", "text": "> {nexttitle}", "textSize": 12, "align": "start", "width": 1, "when": "hasnext"},
                   {"type": "text", "text": "end of queue", "textSize": 12, "align": "start", "width": 1, "alpha": 0.8, "when": "!hasnext"}
                 ]
