@@ -249,6 +249,7 @@
       "type": "slider", "min": 40, "max": 120, "step": 8, "default": 80, "group": "Playback"
     },
     {"id": "plain", "name": "Original cover in Glyph", "type": "switch", "default": false, "group": "Playback"},
+    {"id": "spin", "type": "switch", "name": "Rotate vinyl during playback", "group": "Playback", "default": true},
     {"id": "face", "name": "Player layout", "type": "text", "default": "glyph", "when": "$face=custom"}
   ],
   "pages": [
@@ -672,7 +673,12 @@
       {
         "id": "glyph", "name": "Glyph · ASCII cover", "values": {"face": "glyph"},
         "patch": {"artwork": {"shader": {"file": "shaders/glyph.agsl", "uniforms": {"columns": "$columns"}}}}
-      }
+      },
+      {
+        "id": "platter", "name": "Platter · vinyl dial", "values": {"face": "platter"},
+        "patch": {"artwork": {"shape": "circle", "spin": "$spin", "spinSeconds": 24, "shader": "shaders/platter.agsl"}}
+      },
+      {"id": "spool", "name": "Spool · cassette", "values": {"face": "spool"}}
     ],
     "menu": [
       {"title": "Audio controls", "action": "sheet:console"},
@@ -747,6 +753,26 @@
                   }
                 ],
                 "when": "$face=glyph"
+              },
+              {
+                "type": "stack", "width": 0.87, "maxWidth": 430, "shrink": true,
+                "children": [
+                  {"type": "stack", "width": 1, "padding": 10, "children": [{"type": "artwork", "width": 1}]},
+                  {"type": "progress", "style": "ring", "steps": 52, "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "width": 1, "seek": true},
+                  {
+                    "type": "vector", "path": "M78 4H94V18H89V43L76 66L72 64L85 42V18H78ZM72 63L77 66L73 73L68 70Z",
+                    "viewBox": "0 0 100 100", "color": "$scheme", "width": 1
+                  }
+                ],
+                "when": "$face=platter"
+              },
+              {
+                "type": "stack", "shrink": true, "action": "album", "width": 1, "height": 0.36, "maxHeight": 310, "corner": 1,
+                "children": [
+                  {"type": "image", "source": "cover", "width": 1, "alpha": 0.23, "height": 1},
+                  {"type": "shader", "shader": {"file": "shaders/spool.agsl", "animated": true}, "width": 1, "height": 1}
+                ],
+                "when": "$face=spool"
               },
               {"type": "spacer"},
               {
@@ -914,6 +940,26 @@
               }
             ],
             "when": "$face=glyph"
+          },
+          {
+            "type": "stack", "width": 0.87, "maxWidth": 430, "shrink": true,
+            "children": [
+              {"type": "stack", "width": 1, "padding": 10, "children": [{"type": "artwork", "width": 1}]},
+              {"type": "progress", "style": "ring", "steps": 52, "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "width": 1, "seek": true},
+              {
+                "type": "vector", "path": "M78 4H94V18H89V43L76 66L72 64L85 42V18H78ZM72 63L77 66L73 73L68 70Z",
+                "viewBox": "0 0 100 100", "color": "$scheme", "width": 1
+              }
+            ],
+            "when": "$face=platter"
+          },
+          {
+            "type": "stack", "shrink": true, "action": "album", "width": 1, "height": 0.7, "maxHeight": 310, "corner": 1,
+            "children": [
+              {"type": "image", "source": "cover", "width": 1, "alpha": 0.23, "height": 1},
+              {"type": "shader", "shader": {"file": "shaders/spool.agsl", "animated": true}, "width": 1, "height": 1}
+            ],
+            "when": "$face=spool"
           },
           {"type": "spacer"}
         ]
