@@ -289,7 +289,10 @@
         {"id": "metal", "name": "Ribbon"},
         {"id": "off", "name": "Off", "patch": {"startup": null}}
       ]
-    }
+    },
+    {"id": "face", "name": "Player style", "type": "text", "default": "mercury", "when": "$face=custom"},
+    {"id": "model", "name": "Player name", "type": "text", "default": "Mercury", "when": "$face=custom"},
+    {"id": "radius", "name": "Control radius", "type": "text", "default": "38", "when": "$face=custom"}
   ],
   "startup": {
     "lines": ["F E R R O"], "font": "fonts/FamiljenGrotesk-SemiBold.ttf", "size": 25, "cursor": false,
@@ -477,5 +480,688 @@
         {"type": "settings.categories"}
       ]
     }
-  ]
+  ],
+  "player": {
+    "name": "FERRO", "background": {"type": "color", "color": "#080A0D"}, "foreground": "#F6F9FF",
+    "accent": "$finish",
+    "artwork": {"shape": "square", "shader": {"file": "shaders/mercury.agsl", "animated": "$motion", "beat": "$motion", "uniforms": {"gain": "$gain"}}},
+    "variants": [
+      {
+        "id": "mercury", "name": "Mercury", "values": {"face": "mercury", "model": "Mercury", "radius": "38"},
+        "patch": {"artwork": {"shape": "square", "corner": 0, "shader": {"file": "shaders/mercury.agsl"}}}
+      },
+      {
+        "id": "horizon", "name": "Black Hole", "values": {"face": "horizon", "model": "Black Hole", "radius": "38"},
+        "patch": {"artwork": {"shape": "square", "corner": 0, "shader": {"file": "shaders/horizon.agsl"}}}
+      },
+      {
+        "id": "titanium", "name": "Titanium", "values": {"face": "titanium", "model": "Titanium", "radius": "11"},
+        "patch": {"artwork": {"shape": "square", "corner": 0, "shader": {"file": "shaders/titanium.agsl"}}}
+      },
+      {
+        "id": "glass", "name": "Liquid Glass", "values": {"face": "glass", "model": "Liquid Glass", "radius": "24"},
+        "patch": {"artwork": {"shape": "rounded", "corner": 28, "shader": {"file": "shaders/lens.agsl"}}}
+      },
+      {
+        "id": "singularity", "name": "Singularity",
+        "values": {"face": "singularity", "model": "Singularity", "radius": "18"},
+        "patch": {"artwork": {"shape": "square", "corner": 0, "shader": {"file": "shaders/singularity.agsl"}}}
+      }
+    ],
+    "animations": {
+      "settle": {"seconds": 0.32, "keyframes": [{"opacity": 0.42, "scale": 0.966, "y": 6}, {"opacity": 1, "scale": 1, "y": 0}]},
+      "press": {"seconds": 0.24, "keyframes": [{"scale": 1}, {"scale": 0.93}, {"scale": 1.02}, {"scale": 1}]}
+    },
+    "elements": [
+      {
+        "type": "scroll", "width": 0.92, "maxWidth": 574, "height": 0.99, "maxHeight": 1150,
+        "children": [
+          {
+            "type": "column", "width": 1, "height": 0.974, "minHeight": 534, "maxHeight": 1136, "gap": 7,
+            "children": [
+              {
+                "type": "row", "width": 1, "gap": 5,
+                "children": [
+                  {
+                    "type": "stack", "action": "collapse", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                    "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                    "children": [
+                      {"type": "vector", "path": "M4 9L10.3 14.5Q12 16 13.7 14.5L20 9", "stroke": 2.5}
+                    ]
+                  },
+                  {
+                    "type": "column", "width": 1, "action": "sheet:finishes", "weight": 1, "minHeight": 48, "gap": 1,
+                    "children": [
+                      {"type": "text", "text": "$model", "textSize": 16, "width": 1, "bold": true},
+                      {"type": "text", "text": "Buffering", "textSize": 12, "width": 1, "when": "buffering", "color": "$finish"},
+                      {"type": "text", "text": "Casting", "textSize": 12, "width": 1, "when": ["!buffering", "casting"], "color": "$finish"},
+                      {"type": "text", "text": "Paused", "textSize": 12, "width": 1, "when": ["!buffering", "!casting", "paused"], "color": "$finish"},
+                      {"type": "text", "text": "FERRO", "textSize": 11, "width": 1, "spacing": 0.24, "when": ["!buffering", "!casting", "playing"], "color": "$finish"}
+                    ]
+                  },
+                  {"type": "button", "action": "best_part", "size": 37, "when": "bestpart", "color": "$finish"},
+                  {
+                    "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                    "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                    "children": [
+                      {"type": "vector", "path": "M4 12H4.1M12 12H12.1M20 12H20.1", "stroke": 4}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "column", "width": 1, "when": "$face=titanium", "action": "details", "minHeight": 51, "gap": 2,
+                "enter": {"animation": "settle", "eachSong": true}, "corner": 12, "borderWidth": 1,
+                "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                "padding": 10,
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 22, "width": 1, "bold": true, "align": "start", "spacing": -0.02},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$finish"}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "when": "$face=horizon", "action": "details", "minHeight": 51, "gap": 2,
+                "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 25, "width": 1, "bold": true, "align": "center", "spacing": -0.02},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$finish"}
+                ]
+              },
+              {"type": "spacer"},
+              {
+                "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=mercury", "width": 0.94,
+                "maxWidth": 476, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "artwork", "when": "!$plain", "width": 1},
+                  {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+                ]
+              },
+              {
+                "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=horizon", "width": 0.95,
+                "maxWidth": 512, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "artwork", "when": "!$plain", "width": 1},
+                  {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+                ]
+              },
+              {
+                "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=titanium",
+                "width": 0.826, "maxWidth": 424, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "artwork", "when": "!$plain", "width": 1},
+                  {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+                ]
+              },
+              {
+                "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=glass", "width": 0.63,
+                "maxWidth": 372, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "artwork", "when": "!$plain", "width": 1},
+                  {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+                ]
+              },
+              {
+                "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=singularity",
+                "width": 0.95, "maxWidth": 498, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "artwork", "when": "!$plain", "width": 1},
+                  {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+                ]
+              },
+              {"type": "spacer"},
+              {
+                "type": "column", "width": 1, "when": "$face=mercury", "action": "details", "minHeight": 51, "gap": 2,
+                "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 27, "width": 1, "bold": true, "align": "start", "spacing": -0.02},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$finish"}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "when": "$face=glass", "action": "details", "minHeight": 51, "gap": 2,
+                "enter": {"animation": "settle", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 22, "width": 1, "bold": true, "align": "center", "spacing": -0.02},
+                  {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$finish"}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "corner": 20, "borderWidth": 1, "borderColor": "#40{$finish}",
+                "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26, "when": "$face=glass",
+                "action": "lyrics", "gap": 10, "padding": 10, "minHeight": 64,
+                "children": [
+                  {"type": "vector", "path": "M8 4H16Q21 4 21 9V13Q21 18 16 18H12L7 21V18Q3 17 3 13V9Q3 4 8 4ZM8 9H16M8 13H12", "stroke": 2, "color": "$finish"},
+                  {
+                    "type": "column", "width": 1, "weight": 1, "align": "start", "gap": 2,
+                    "children": [
+                      {"type": "text", "text": "{line}", "textSize": 17, "width": 1, "align": "start", "bold": true, "color": "$finish", "when": "singing"},
+                      {"type": "text", "text": "{nextline}", "textSize": 14, "width": 1, "align": "start", "alpha": 0.82, "when": "singing"},
+                      {"type": "text", "text": "Open lyrics", "textSize": 16, "width": 1, "align": "start", "color": "$finish", "when": "!singing"},
+                      {"type": "text", "text": "{album}", "textSize": 14, "width": 1, "align": "start", "when": "!singing", "alpha": 0.86}
+                    ]
+                  },
+                  {"type": "vector", "path": "M9.5 5L16.5 12L9.5 19", "stroke": 1.6}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "when": "$face=singularity", "action": "details", "minHeight": 51, "gap": 12,
+                "children": [
+                  {"type": "vector", "path": "M2 16L8 4H23L20.7 8.4H10.4L4.6 20H0ZM8.2 20L13.1 10.5H19.7L17.6 14.5H15L12.2 20Z", "color": "$finish"},
+                  {
+                    "type": "column", "width": 1, "weight": 1, "align": "start", "enter": {"animation": "settle", "eachSong": true},
+                    "gap": 2,
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "start", "bold": true},
+                      {"type": "text", "text": "{artist}", "textSize": 15, "width": 1, "align": "start", "color": "$finish"}
+                    ]
+                  },
+                  {"type": "text", "text": "{percent}%", "textSize": 15, "color": "$finish"}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 5,
+                "children": [
+                  {
+                    "type": "row", "width": 1, "corner": "$radius", "borderWidth": 1, "borderColor": "#40{$finish}",
+                    "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26, "action": "quality", "minHeight": 48,
+                    "when": "quality", "weight": 1, "padding": 6,
+                    "children": [
+                      {"type": "text", "text": "{qualityname}", "textSize": 13, "weight": 1, "bold": true, "color": "$finish"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "padding": 6,
+                    "children": [
+                      {
+                        "type": "row", "gap": 5,
+                        "children": [
+                          {
+                            "type": "vector",
+                            "path": "M3 8H7M12 8H21M3 16H13M18 16H21M7 8A2.5 2.5 0 1 0 12 8A2.5 2.5 0 1 0 7 8M13 16A2.5 2.5 0 1 0 18 16A2.5 2.5 0 1 0 13 16",
+                            "stroke": 2
+                          },
+                          {"type": "text", "text": "{speed}×", "textSize": 14}
+                        ]
+                      }
+                    ]
+                  },
+                  {"type": "button", "action": "sleepTimer", "size": 34, "when": "!sleeptimer"},
+                  {
+                    "type": "stack", "action": "sleepTimer", "minWidth": 48, "minHeight": 48, "when": "sleeptimer", "corner": 26,
+                    "borderWidth": 1, "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"],
+                    "angle": 26,
+                    "children": [
+                      {"type": "text", "text": "{sleep}", "textSize": 13, "color": "$finish"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "sheet:mix", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                    "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                    "children": [
+                      {"type": "vector", "path": "M2 16L8 4H23L20.7 8.4H10.4L4.6 20H0ZM8.2 20L13.1 10.5H19.7L17.6 14.5H15L12.2 20Z", "color": "$finish"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 11, "when": ["$face!=horizon", "$face!=singularity"],
+                "children": [
+                  {"type": "text", "text": "{time}", "textSize": 13, "bold": true},
+                  {
+                    "type": "progress", "style": "knob", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "weight": 1,
+                    "when": "$face=mercury", "seek": true
+                  },
+                  {
+                    "type": "progress", "style": "segments", "thickness": 12, "color": "$finish", "track": "#57{$finish}",
+                    "steps": 42, "weight": 1, "when": "$face=titanium", "seek": true
+                  },
+                  {
+                    "type": "progress", "style": "line", "thickness": 6, "color": "$finish", "track": "#57{$finish}", "weight": 1,
+                    "when": "$face=glass", "seek": true
+                  },
+                  {"type": "text", "text": "{duration}", "textSize": 13, "alpha": 0.84}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 3,
+                "children": [
+                  {
+                    "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M3 6H5C11.5 6 12.5 18 19 18H21M18 15L21 18L18 21M3 18H5C7 18 8.2 17 9.7 15M14.3 9Q16.7 6 19 6H21M18 3L21 6L18 9",
+                        "stroke": 2, "when": "!shuffle"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M3 6H5C11.5 6 12.5 18 19 18H21M18 15L21 18L18 21M3 18H5C7 18 8.2 17 9.7 15M14.3 9Q16.7 6 19 6H21M18 3L21 6L18 9",
+                        "stroke": 2, "when": "shuffle", "color": "$finish"
+                      },
+                      {"type": "vector", "path": "M10 23H14", "stroke": 2, "color": "$finish", "when": "shuffle"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "weight": 1,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M3 5Q3 3.5 4.5 3.5Q6 3.5 6 5V19Q6 20.5 4.5 20.5Q3 20.5 3 19ZM7.6 10.4L17.8 4Q20.5 2.6 20.5 5.6V18.4Q20.5 21.4 17.8 20L7.6 13.6Q5.3 12 7.6 10.4Z"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "play", "minWidth": 48, "minHeight": 60, "corner": "$radius", "borderWidth": 1,
+                    "borderColor": "#8995A5", "angle": 27,
+                    "gradient": ["#F9FDFF", "#D4DFEC", "#FFFFFF", "#B5C1CF", "#EDF3FA", "#C6D1DA"],
+                    "on": {"play": "press", "pause": "press"}, "weight": 1.54,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M6 5.6C6 3.4 7.9 2.6 9.6 3.6L20.1 10.1C21.6 11 21.6 13 20.1 13.9L9.6 20.4C7.9 21.4 6 20.6 6 18.4Z",
+                        "when": "paused", "color": "#101721"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M4 6Q4 3.5 6.5 3.5H7.4Q10 3.5 10 6V18Q10 20.5 7.4 20.5H6.5Q4 20.5 4 18ZM14 6Q14 3.5 16.5 3.5H17.4Q20 3.5 20 6V18Q20 20.5 17.4 20.5H16.5Q14 20.5 14 18Z",
+                        "when": "playing", "color": "#101721"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "next", "minWidth": 48, "minHeight": 48, "weight": 1,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M21 5Q21 3.5 19.5 3.5Q18 3.5 18 5V19Q18 20.5 19.5 20.5Q21 20.5 21 19ZM16.4 10.4L6.2 4Q3.5 2.6 3.5 5.6V18.4Q3.5 21.4 6.2 20L16.4 13.6Q18.7 12 16.4 10.4Z"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M3 11V9Q3 5.5 7 5.5H20M17 2.5L20 5.5L17 8.5M21 13V15Q21 18.5 17 18.5H4M7 15.5L4 18.5L7 21.5",
+                        "stroke": 2, "when": "!repeat"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M3 11V9Q3 5.5 7 5.5H20M17 2.5L20 5.5L17 8.5M21 13V15Q21 18.5 17 18.5H4M7 15.5L4 18.5L7 21.5",
+                        "stroke": 2, "when": "repeat", "color": "$finish"
+                      },
+                      {"type": "vector", "path": "M10.2 10.2L12.6 9V15", "stroke": 1.6, "when": "repeatone", "color": "$finish"},
+                      {"type": "vector", "path": "M10 23H14", "stroke": 2, "color": "$finish", "when": "repeat"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 11, "when": ["$face!=mercury", "$face!=glass", "$face!=titanium"],
+                "children": [
+                  {"type": "text", "text": "{time}", "textSize": 13, "bold": true},
+                  {
+                    "type": "progress", "style": "dots", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "steps": 30,
+                    "weight": 1, "when": "$face=horizon", "seek": true
+                  },
+                  {
+                    "type": "progress", "style": "segments", "thickness": 18, "color": "$finish", "track": "#57{$finish}",
+                    "steps": 72, "weight": 1, "when": "$face=singularity", "seek": true
+                  },
+                  {"type": "text", "text": "−{left}", "textSize": 13, "alpha": 0.84}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 13,
+                "children": [
+                  {
+                    "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                    "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                    "children": [
+                      {"type": "vector", "path": "M8 4H16Q21 4 21 9V13Q21 18 16 18H12L7 21V18Q3 17 3 13V9Q3 4 8 4ZM8 9H16M8 13H12", "stroke": 2}
+                    ]
+                  },
+                  {
+                    "type": "column", "width": 1, "weight": 1, "align": "start", "action": "queue", "minHeight": 48, "gap": 2,
+                    "children": [
+                      {"type": "text", "text": "Queue  ·  {index} / {count}", "textSize": 12, "width": 1, "align": "start", "color": "$finish"},
+                      {"type": "text", "text": "{nexttitle}", "textSize": 15, "width": 1, "align": "start", "when": "hasnext"},
+                      {"type": "text", "text": "End of queue", "textSize": 14, "width": 1, "align": "start", "when": "!hasnext", "alpha": 0.84}
+                    ]
+                  },
+                  {"type": "button", "action": "like", "size": 41, "on": {"like": "press"}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "landscape": [
+      {
+        "type": "column", "width": 0.39, "x": 0.216, "height": 0.95, "maxHeight": 648, "maxWidth": 530, "gap": 5,
+        "children": [
+          {
+            "type": "row", "width": 1, "gap": 5,
+            "children": [
+              {
+                "type": "stack", "action": "collapse", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                "children": [
+                  {"type": "vector", "path": "M4 9L10.3 14.5Q12 16 13.7 14.5L20 9", "stroke": 2.5}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "action": "sheet:finishes", "weight": 1, "minHeight": 48, "gap": 1,
+                "children": [
+                  {"type": "text", "text": "$model", "textSize": 16, "width": 1, "bold": true},
+                  {"type": "text", "text": "Buffering", "textSize": 12, "width": 1, "when": "buffering", "color": "$finish"},
+                  {"type": "text", "text": "Casting", "textSize": 12, "width": 1, "when": ["!buffering", "casting"], "color": "$finish"},
+                  {"type": "text", "text": "Paused", "textSize": 12, "width": 1, "when": ["!buffering", "!casting", "paused"], "color": "$finish"},
+                  {"type": "text", "text": "FERRO", "textSize": 11, "width": 1, "spacing": 0.24, "when": ["!buffering", "!casting", "playing"], "color": "$finish"}
+                ]
+              },
+              {
+                "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                "children": [
+                  {"type": "vector", "path": "M4 12H4.1M12 12H12.1M20 12H20.1", "stroke": 4}
+                ]
+              }
+            ]
+          },
+          {"type": "spacer"},
+          {
+            "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=mercury", "width": 1,
+            "maxWidth": 476, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "artwork", "when": "!$plain", "width": 1},
+              {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+            ]
+          },
+          {
+            "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=horizon", "width": 1,
+            "maxWidth": 512, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "artwork", "when": "!$plain", "width": 1},
+              {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+            ]
+          },
+          {
+            "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=titanium",
+            "width": 0.38, "maxWidth": 424, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "artwork", "when": "!$plain", "width": 1},
+              {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+            ]
+          },
+          {
+            "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=glass", "width": 0.34,
+            "maxWidth": 372, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "artwork", "when": "!$plain", "width": 1},
+              {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+            ]
+          },
+          {
+            "type": "stack", "action": "set:plain", "minWidth": 48, "minHeight": 48, "when": "$face=singularity",
+            "width": 1, "maxWidth": 498, "shrink": true, "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "artwork", "when": "!$plain", "width": 1},
+              {"type": "image", "when": "$plain", "source": "cover", "width": 1, "corner": 22}
+            ]
+          },
+          {"type": "spacer"}
+        ]
+      },
+      {
+        "type": "scroll", "width": 0.54, "maxWidth": 604, "height": 0.95, "x": 0.702, "gap": 8,
+        "children": [
+          {
+            "type": "column", "width": 1, "when": "$face=titanium", "action": "details", "minHeight": 51, "gap": 2,
+            "enter": {"animation": "settle", "eachSong": true}, "corner": 12, "borderWidth": 1,
+            "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+            "padding": 10,
+            "children": [
+              {"type": "text", "text": "{title}", "textSize": 22, "width": 1, "bold": true, "align": "start", "spacing": -0.02},
+              {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$finish"}
+            ]
+          },
+          {
+            "type": "column", "width": 1, "when": "$face=horizon", "action": "details", "minHeight": 51, "gap": 2,
+            "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "text", "text": "{title}", "textSize": 25, "width": 1, "bold": true, "align": "center", "spacing": -0.02},
+              {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$finish"}
+            ]
+          },
+          {
+            "type": "column", "width": 1, "when": "$face=mercury", "action": "details", "minHeight": 51, "gap": 2,
+            "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "text", "text": "{title}", "textSize": 27, "width": 1, "bold": true, "align": "start", "spacing": -0.02},
+              {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "start", "color": "$finish"}
+            ]
+          },
+          {
+            "type": "column", "width": 1, "when": "$face=glass", "action": "details", "minHeight": 51, "gap": 2,
+            "enter": {"animation": "settle", "eachSong": true},
+            "children": [
+              {"type": "text", "text": "{title}", "textSize": 22, "width": 1, "bold": true, "align": "center", "spacing": -0.02},
+              {"type": "text", "text": "{artist}", "textSize": 16, "width": 1, "align": "center", "color": "$finish"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "corner": 20, "borderWidth": 1, "borderColor": "#40{$finish}",
+            "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26, "when": "$face=glass",
+            "action": "lyrics", "gap": 10, "padding": 10, "minHeight": 64,
+            "children": [
+              {"type": "vector", "path": "M8 4H16Q21 4 21 9V13Q21 18 16 18H12L7 21V18Q3 17 3 13V9Q3 4 8 4ZM8 9H16M8 13H12", "stroke": 2, "color": "$finish"},
+              {
+                "type": "column", "width": 1, "weight": 1, "align": "start", "gap": 2,
+                "children": [
+                  {"type": "text", "text": "{line}", "textSize": 17, "width": 1, "align": "start", "bold": true, "color": "$finish", "when": "singing"},
+                  {"type": "text", "text": "{nextline}", "textSize": 14, "width": 1, "align": "start", "alpha": 0.82, "when": "singing"},
+                  {"type": "text", "text": "Open lyrics", "textSize": 16, "width": 1, "align": "start", "color": "$finish", "when": "!singing"},
+                  {"type": "text", "text": "{album}", "textSize": 14, "width": 1, "align": "start", "when": "!singing", "alpha": 0.86}
+                ]
+              },
+              {"type": "vector", "path": "M9.5 5L16.5 12L9.5 19", "stroke": 1.6}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "when": "$face=singularity", "action": "details", "minHeight": 51, "gap": 12,
+            "children": [
+              {"type": "vector", "path": "M2 16L8 4H23L20.7 8.4H10.4L4.6 20H0ZM8.2 20L13.1 10.5H19.7L17.6 14.5H15L12.2 20Z", "color": "$finish"},
+              {
+                "type": "column", "width": 1, "weight": 1, "align": "start", "enter": {"animation": "settle", "eachSong": true},
+                "gap": 2,
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 23, "width": 1, "align": "start", "bold": true},
+                  {"type": "text", "text": "{artist}", "textSize": 15, "width": 1, "align": "start", "color": "$finish"}
+                ]
+              },
+              {"type": "text", "text": "{percent}%", "textSize": 15, "color": "$finish"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 5,
+            "children": [
+              {
+                "type": "row", "width": 1, "corner": "$radius", "borderWidth": 1, "borderColor": "#40{$finish}",
+                "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26, "action": "quality", "minHeight": 48,
+                "when": "quality", "weight": 1, "padding": 6,
+                "children": [
+                  {"type": "text", "text": "{qualityname}", "textSize": 13, "weight": 1, "bold": true, "color": "$finish"}
+                ]
+              },
+              {"type": "button", "action": "best_part", "size": 37, "when": "bestpart", "color": "$finish"},
+              {
+                "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "padding": 6,
+                "children": [
+                  {
+                    "type": "row", "gap": 5,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M3 8H7M12 8H21M3 16H13M18 16H21M7 8A2.5 2.5 0 1 0 12 8A2.5 2.5 0 1 0 7 8M13 16A2.5 2.5 0 1 0 18 16A2.5 2.5 0 1 0 13 16",
+                        "stroke": 2
+                      },
+                      {"type": "text", "text": "{speed}×", "textSize": 14}
+                    ]
+                  }
+                ]
+              },
+              {"type": "button", "action": "sleepTimer", "size": 34, "when": "!sleeptimer"},
+              {
+                "type": "stack", "action": "sleepTimer", "minWidth": 48, "minHeight": 48, "when": "sleeptimer", "corner": 26,
+                "borderWidth": 1, "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"],
+                "angle": 26,
+                "children": [
+                  {"type": "text", "text": "{sleep}", "textSize": 13, "color": "$finish"}
+                ]
+              },
+              {
+                "type": "stack", "action": "sheet:mix", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                "children": [
+                  {"type": "vector", "path": "M2 16L8 4H23L20.7 8.4H10.4L4.6 20H0ZM8.2 20L13.1 10.5H19.7L17.6 14.5H15L12.2 20Z", "color": "$finish"}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 11, "when": ["$face!=horizon", "$face!=singularity"],
+            "children": [
+              {"type": "text", "text": "{time}", "textSize": 13, "bold": true},
+              {
+                "type": "progress", "style": "knob", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "weight": 1,
+                "when": "$face=mercury", "seek": true
+              },
+              {
+                "type": "progress", "style": "segments", "thickness": 12, "color": "$finish", "track": "#57{$finish}",
+                "steps": 42, "weight": 1, "when": "$face=titanium", "seek": true
+              },
+              {
+                "type": "progress", "style": "line", "thickness": 6, "color": "$finish", "track": "#57{$finish}", "weight": 1,
+                "when": "$face=glass", "seek": true
+              },
+              {"type": "text", "text": "{duration}", "textSize": 13, "alpha": 0.84}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 3,
+            "children": [
+              {
+                "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M3 6H5C11.5 6 12.5 18 19 18H21M18 15L21 18L18 21M3 18H5C7 18 8.2 17 9.7 15M14.3 9Q16.7 6 19 6H21M18 3L21 6L18 9",
+                    "stroke": 2, "when": "!shuffle"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M3 6H5C11.5 6 12.5 18 19 18H21M18 15L21 18L18 21M3 18H5C7 18 8.2 17 9.7 15M14.3 9Q16.7 6 19 6H21M18 3L21 6L18 9",
+                    "stroke": 2, "when": "shuffle", "color": "$finish"
+                  },
+                  {"type": "vector", "path": "M10 23H14", "stroke": 2, "color": "$finish", "when": "shuffle"}
+                ]
+              },
+              {
+                "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "weight": 1,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M3 5Q3 3.5 4.5 3.5Q6 3.5 6 5V19Q6 20.5 4.5 20.5Q3 20.5 3 19ZM7.6 10.4L17.8 4Q20.5 2.6 20.5 5.6V18.4Q20.5 21.4 17.8 20L7.6 13.6Q5.3 12 7.6 10.4Z"
+                  }
+                ]
+              },
+              {
+                "type": "stack", "action": "play", "minWidth": 48, "minHeight": 60, "corner": "$radius", "borderWidth": 1,
+                "borderColor": "#8995A5", "angle": 27,
+                "gradient": ["#F9FDFF", "#D4DFEC", "#FFFFFF", "#B5C1CF", "#EDF3FA", "#C6D1DA"],
+                "on": {"play": "press", "pause": "press"}, "weight": 1.54,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M6 5.6C6 3.4 7.9 2.6 9.6 3.6L20.1 10.1C21.6 11 21.6 13 20.1 13.9L9.6 20.4C7.9 21.4 6 20.6 6 18.4Z",
+                    "when": "paused", "color": "#101721"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M4 6Q4 3.5 6.5 3.5H7.4Q10 3.5 10 6V18Q10 20.5 7.4 20.5H6.5Q4 20.5 4 18ZM14 6Q14 3.5 16.5 3.5H17.4Q20 3.5 20 6V18Q20 20.5 17.4 20.5H16.5Q14 20.5 14 18Z",
+                    "when": "playing", "color": "#101721"
+                  }
+                ]
+              },
+              {
+                "type": "stack", "action": "next", "minWidth": 48, "minHeight": 48, "weight": 1,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M21 5Q21 3.5 19.5 3.5Q18 3.5 18 5V19Q18 20.5 19.5 20.5Q21 20.5 21 19ZM16.4 10.4L6.2 4Q3.5 2.6 3.5 5.6V18.4Q3.5 21.4 6.2 20L16.4 13.6Q18.7 12 16.4 10.4Z"
+                  }
+                ]
+              },
+              {
+                "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M3 11V9Q3 5.5 7 5.5H20M17 2.5L20 5.5L17 8.5M21 13V15Q21 18.5 17 18.5H4M7 15.5L4 18.5L7 21.5",
+                    "stroke": 2, "when": "!repeat"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M3 11V9Q3 5.5 7 5.5H20M17 2.5L20 5.5L17 8.5M21 13V15Q21 18.5 17 18.5H4M7 15.5L4 18.5L7 21.5",
+                    "stroke": 2, "when": "repeat", "color": "$finish"
+                  },
+                  {"type": "vector", "path": "M10.2 10.2L12.6 9V15", "stroke": 1.6, "when": "repeatone", "color": "$finish"},
+                  {"type": "vector", "path": "M10 23H14", "stroke": 2, "color": "$finish", "when": "repeat"}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 11, "when": ["$face!=mercury", "$face!=glass", "$face!=titanium"],
+            "children": [
+              {"type": "text", "text": "{time}", "textSize": 13, "bold": true},
+              {
+                "type": "progress", "style": "dots", "thickness": 5, "color": "$finish", "track": "#57{$finish}", "steps": 30,
+                "weight": 1, "when": "$face=horizon", "seek": true
+              },
+              {
+                "type": "progress", "style": "segments", "thickness": 18, "color": "$finish", "track": "#57{$finish}",
+                "steps": 72, "weight": 1, "when": "$face=singularity", "seek": true
+              },
+              {"type": "text", "text": "−{left}", "textSize": 13, "alpha": 0.84}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 13,
+            "children": [
+              {
+                "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48, "corner": "$radius", "borderWidth": 1,
+                "borderColor": "#40{$finish}", "gradient": ["#21{$finish}", "#0E{$finish}", "#08{$finish}"], "angle": 26,
+                "children": [
+                  {"type": "vector", "path": "M8 4H16Q21 4 21 9V13Q21 18 16 18H12L7 21V18Q3 17 3 13V9Q3 4 8 4ZM8 9H16M8 13H12", "stroke": 2}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "weight": 1, "align": "start", "action": "queue", "minHeight": 48, "gap": 2,
+                "children": [
+                  {"type": "text", "text": "Queue  ·  {index} / {count}", "textSize": 12, "width": 1, "align": "start", "color": "$finish"},
+                  {"type": "text", "text": "{nexttitle}", "textSize": 15, "width": 1, "align": "start", "when": "hasnext"},
+                  {"type": "text", "text": "End of queue", "textSize": 14, "width": 1, "align": "start", "when": "!hasnext", "alpha": 0.84}
+                ]
+              },
+              {"type": "button", "action": "like", "size": 41, "on": {"like": "press"}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "players": []
 }
