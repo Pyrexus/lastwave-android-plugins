@@ -1,0 +1,73 @@
+// The radius squared is proportional to the length of tape left on each hub.
+// The clock keeps the teeth moving between position updates. The playhead supplies
+// an inverse-radius correction, so the smaller hub gains on the larger one.
+uniform float2 resolution;
+uniform float progress;
+uniform float time;
+layout(color) uniform half4 accent;
+
+float frameMask(float2 q, float2 radius, float px) {
+    float2 d = abs(q) - radius;
+    return 1.0 - smoothstep(-px, px, max(d.x, d.y));
+}
+
+float ring(float radius, float center, float width, float px) {
+    return 1.0 - smoothstep(width - px, width + px, abs(radius - center));
+}
+
+float disc(float radius, float limit, float px) {
+    return 1.0 - smoothstep(limit - px, limit + px, radius);
+}
+
+half4 main(float2 p) {
+    float scale = max(1.0, min(resolution.x, resolution.y * 1.62));
+    float2 q = (p - resolution * 0.5) / scale;
+    float px = 0.69 / scale;
+    float2 a = abs(q);
+    float body = frameMask(q, float2(0.496, 0.302), px);
+    if (body <= 0.0) return half4(0.0);
+    float3 dye = accent.rgb;
+    float3 black = float3(0.035, 0.048, 0.059);
+    float3 white = float3(0.94, 0.94, 0.875);
+    float daylight = 1.0 - step(0.52, dot(dye, float3(0.27, 0.59, 0.14)));
+    float3 bright = mix(dye, white, daylight);
+    float3 shell = mix(black, dye, 0.15);
+    float3 face = mix(bright, shell, frameMask(q, float2(0.491, 0.297), px));
+    // Printed stripes and a punched index over the recessed window.
+    float label = frameMask(q + float2(0.0, 0.025), float2(0.453, 0.224), px);
+    face = mix(face, mix(white, dye, 0.13), label);
+    float band = frameMask(q + float2(0.0, 0.208), float2(0.43, 0.018), px);
+    float hatch = step(0.55, fract((q.x - q.y) * 59.0));
+    face = mix(face, black, band * mix(1.0, hatch, step(0.20, q.x)));
+    float2 center = q + float2(0.0, 0.006);
+    float window = frameMask(center, float2(0.427, 0.164), px);
+    face = mix(face, black, window);
+    float done = step(0.0, q.x);
+    float side = mix(-1.0, 1.0, done);
+    float2 r = float2(q.x - side * 0.245, center.y);
+    float d = length(r);
+    float tape = sqrt(0.0076 + 0.015 * mix(1.0 - progress, progress, done));
+    float3 oxide = mix(float3(0.29, 0.18, 0.12), bright, 0.13);
+    face = mix(face, oxide, disc(d, tape, px));
+    face = mix(face, bright, ring(d, tape, 0.002, px));
+    face = mix(face, white, disc(d, 0.083, px));
+    face = mix(face, black, disc(d, 0.064, px));
+    float angle = atan(r.y, r.x + 0.00001) - time * 1.48 - side * tape * 115.0;
+    float teeth = smoothstep(0.47, 0.57, cos(angle * 6.0));
+    face = mix(face, white, teeth * ring(d, 0.054, 0.013, px));
+    face = mix(face, bright, disc(d, 0.018, px));
+    float2 meter = float2(q.x, center.y + 0.001);
+    float tick = step(0.74, fract(0.36 + meter.x * 80.0));
+    face = mix(face, bright, frameMask(meter, float2(0.061, 0.032), px) * tick);
+    face = mix(face, bright, frameMask(meter, float2(0.072, 0.0025), px));
+    float2 pointerPos = q - float2((progress - 0.5) * 0.82, 0.177);
+    face = mix(face, black, frameMask(pointerPos, float2(0.009, 0.018), px));
+    float2 base = q - float2(0.0, 0.26);
+    float lip = frameMask(base, float2(0.308 + base.y * 0.35, 0.04), px);
+    face = mix(face, mix(black, bright, 0.21), lip);
+    float pin = length(abs(base) - float2(0.215, 0.0));
+    face = mix(face, black, disc(pin, 0.02, px));
+    float screw = length(a - float2(0.467, 0.272));
+    face = mix(face, bright, ring(screw, 0.009, 0.002, px));
+    return half4(face * body, body);
+}

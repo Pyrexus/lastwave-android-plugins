@@ -1,0 +1,24 @@
+// The host turns the entire vinyl layer. The transparent label keeps the actual cover.
+uniform float2 resolution;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float diameter = max(1.0, min(resolution.x, resolution.y));
+    float2 q = 2.0 * (p - resolution * 0.5) / diameter;
+    float r = length(q);
+    float aa = 1.5 / diameter;
+    float edge = 1.0 - smoothstep(0.996 - aa, 0.996 + aa, r);
+    float label = smoothstep(0.42 - aa, 0.42 + aa, r);
+    float hole = 1.0 - smoothstep(0.038 - aa, 0.038 + aa, r);
+    float angle = atan(q.y, q.x + 0.00001);
+    float glint = pow(abs(sin(angle + 0.32)), 16.0);
+    float groove = 0.5 + 0.5 * sin(r * min(314.0, diameter * 0.64));
+    float bands = smoothstep(0.08, 0.16, fract(7.0 * r));
+    float3 dye = mix(float3(0.74, 0.82, 0.83), accent.rgb, 0.64);
+    float3 rgb = float3(0.04, 0.054, 0.066) + dye * (0.035 + 0.11 * groove * bands + 0.22 * glint);
+    float etch = 1.0 - smoothstep(0.002, 0.002 + aa, min(abs(r - 0.443), abs(r - 0.966)));
+    rgb = mix(rgb, dye, etch);
+    rgb = mix(rgb, dye * 0.92, hole);
+    float a = max(hole, edge * label);
+    return half4(rgb * a, a);
+}

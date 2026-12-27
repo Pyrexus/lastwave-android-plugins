@@ -1,0 +1,51 @@
+// Draw a 5 x 7 type cell from column masks. Each digit is one vertical stroke pattern,
+// with the low bit at the top. Avoid bitwise ops and indexing a table on older GPUs.
+uniform shader content;
+uniform float2 resolution;
+uniform float columns;
+layout(color) uniform half4 accent;
+
+float columnAt(float x, float a, float b, float c, float d, float e) {
+    if (x < 1.0) return a;
+    if (x < 2.0) return b;
+    if (x < 3.0) return c;
+    return x < 4.0 ? d : e;
+}
+
+float letter(float x, float luma) {
+    if (luma < 0.055) return 0.0;
+    if (luma < 0.13) return columnAt(x, 0.0, 0.0, 64.0, 0.0, 0.0);     // .
+    if (luma < 0.21) return columnAt(x, 0.0, 0.0, 36.0, 0.0, 0.0);     // :
+    if (luma < 0.29) return columnAt(x, 0.0, 8.0, 8.0, 8.0, 0.0);      // -
+    if (luma < 0.37) return columnAt(x, 32.0, 16.0, 8.0, 4.0, 2.0);    // /
+    if (luma < 0.45) return columnAt(x, 8.0, 8.0, 62.0, 8.0, 8.0);     // +
+    if (luma < 0.53) return columnAt(x, 20.0, 20.0, 20.0, 20.0, 20.0); // =
+    if (luma < 0.61) return columnAt(x, 34.0, 20.0, 127.0, 20.0, 34.0);// *
+    if (luma < 0.69) return columnAt(x, 62.0, 65.0, 65.0, 65.0, 62.0); // O
+    if (luma < 0.77) return columnAt(x, 127.0, 2.0, 12.0, 2.0, 127.0); // M
+    if (luma < 0.86) return columnAt(x, 20.0, 127.0, 20.0, 127.0, 20.0);// #
+    if (luma < 0.95) return columnAt(x, 62.0, 65.0, 93.0, 85.0, 94.0); // @
+    return 127.0;
+}
+
+half4 main(float2 p) {
+    if (p.x < 0.0 || p.y < 0.0 || p.x > resolution.x || p.y > resolution.y) return half4(0.0);
+    float pitch = max(1.0, resolution.x / (6.0 * max(columns, 1.0)));
+    float2 cell = float2(6.0, 8.0) * pitch;
+    float2 center = (floor(p / cell) + 0.5) * cell;
+    float2 offset = cell * 0.22;
+    float2 flip = offset * float2(1.0, -1.0);
+    float2 last = max(resolution - 0.5, float2(0.5));
+    float3 rgb = 0.25 * (content.eval(min(last, center - offset)).rgb + content.eval(min(last, center + offset)).rgb
+                         + content.eval(min(last, center - flip)).rgb + content.eval(min(last, center + flip)).rgb);
+    float luma = dot(rgb, float3(0.27, 0.59, 0.14));
+    float paper = 1.0 - step(0.52, dot(accent.rgb, float3(0.27, 0.59, 0.14)));
+    float density = mix(luma, 1.0 - luma, paper);
+    float2 q = floor(fract(p / cell) * float2(6.0, 8.0));
+    float ink = mod(floor(letter(q.x, sqrt(clamp(density, 0.0, 1.0))) / exp2(q.y)), 2.0);
+    ink *= 1.0 - max(step(5.0, q.x), step(7.0, q.y));
+    float3 floorInk = mix(float3(0.025, 0.044, 0.054), float3(0.97, 0.965, 0.935), paper);
+    float3 tint = mix(rgb, accent.rgb, 0.26);
+    float3 pigment = mix(min(tint * 1.32 + 0.06, float3(1.0)), tint * 0.66, paper);
+    return half4(mix(mix(floorInk, rgb, 0.24), pigment, ink), 1.0);
+}

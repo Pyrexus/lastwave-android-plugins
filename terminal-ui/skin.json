@@ -1,0 +1,1493 @@
+{
+  "format": 1, "id": "terminal-ui", "name": "Terminal UI", "author": "Pyrexus", "version": "1.0",
+  "description": "DM Mono, square controls and eight color schemes for LastWave. Switch between Glyph, Platter, Spool, Scope and Script under Player style. Open Terminal on Home for colors and shortcuts. Glyph shows the original cover below Android 13.",
+  "sharedFont": "dm-mono",
+  "theme": {
+    "colors": {
+      "dark": {
+        "background": "#090F12", "surface": "#101A1D", "container": "#19272B", "ink": "#EEF6EF", "muted": "#ABC1C2",
+        "accent": "#70F1C0", "onAccent": "#08241E", "line": "#5E777C", "error": "#FF938B"
+      },
+      "light": {
+        "background": "#F6F5ED", "surface": "#FFFEF6", "container": "#E1EAE6", "ink": "#12272A", "muted": "#425D61",
+        "accent": "#00634F", "onAccent": "#FFFFFF", "line": "#687F80", "error": "#A42128"
+      }
+    },
+    "font": "fonts/DMMono-Medium.ttf", "corners": "square", "outline": 1, "glass": false, "coverTint": false,
+    "detailLayout": "terminal", "dropdown": "outlined", "motion": "fade", "press": "flicker",
+    "lyrics": {"style": "terminal", "header": "~/lyrics", "prompt": "> ", "timestamps": true, "cursor": true, "transport": true, "tools": true},
+    "queue": {
+      "style": "custom", "title": "~/queue", "numbers": true, "covers": false, "times": false, "corner": 0, "gap": 2,
+      "textSize": 15, "weight": 500, "reorder": true, "remove": true, "tap": true,
+      "currentBackground": "#1C{$scheme}"
+    }
+  },
+  "looks": {"menuBlur": false}, "topBar": "compact",
+  "navBar": {
+    "tabs": ["feed", "stats", "playlists"], "labels": "always", "margin": 10, "height": 62, "corner": 0,
+    "borderWidth": 1, "iconSize": 22, "indicator": "line",
+    "animations": {
+      "press": {"seconds": 0.15, "keyframes": [{"scale": 1}, {"scale": 0.92}, {"scale": 1}]},
+      "select": {"seconds": 0.18, "keyframes": [{"y": 2, "opacity": 0.78}, {"y": 0, "opacity": 1}]}
+    },
+    "indicatorColor": "$scheme", "borderColor": "#A3{$scheme}"
+  },
+  "sheet": {"corner": 0, "borderWidth": 1, "dim": 0.56, "handle": true, "handleColor": "$scheme"},
+  "menu": {"corner": 0, "borderWidth": 1}, "dialog": {"corner": 0, "borderWidth": 1},
+  "startup": {"lines": ["> lastwave", "  ~/music"], "cursor": true, "seconds": 1.1, "letterMs": 27, "size": 17, "font": "fonts/DMMono-Medium.ttf"},
+  "settings": [
+    {
+      "id": "scheme", "name": "Color scheme",
+      "description": "Changes the whole interface, including every player. Paper, One Half Light and Tango Light use light backgrounds.",
+      "type": "choice", "group": "Display", "default": "70F1C0",
+      "choices": [
+        {
+          "id": "70F1C0", "name": "Phosphor",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#090F12", "surface": "#101A1D", "container": "#19272B",
+                "ink": "#EEF6EF", "muted": "#ABC1C2", "accent": "#70F1C0", "onAccent": "#08241E", "line": "#5E777C",
+                "error": "#FF938B"
+              },
+              "queue": {"muted": "#ABC1C2"}
+            },
+            "player": {"background": {"type": "color", "color": "#090F12"}, "foreground": "#EEF6EF", "accent": "#70F1C0"},
+            "navBar": {"ink": "#ABC1C2", "active": "#70F1C0"}
+          }
+        },
+        {
+          "id": "00634F", "name": "Paper",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#F6F5ED", "surface": "#FFFEF6", "container": "#E1EAE6",
+                "ink": "#12272A", "muted": "#425D61", "accent": "#00634F", "onAccent": "#FFFFFF", "line": "#687F80",
+                "error": "#A42128"
+              },
+              "queue": {"muted": "#425D61"}
+            },
+            "player": {"background": {"type": "color", "color": "#F6F5ED"}, "foreground": "#12272A", "accent": "#00634F"},
+            "navBar": {"ink": "#425D61", "active": "#00634F"}
+          }
+        },
+        {
+          "id": "61D6D6", "name": "Campbell",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#0C0C0C", "surface": "#171717", "container": "#222222",
+                "ink": "#F2F2F2", "muted": "#C1C1C1", "accent": "#61D6D6", "onAccent": "#041E21", "line": "#747474",
+                "error": "#FF8982"
+              },
+              "queue": {"muted": "#C1C1C1"}
+            },
+            "player": {"background": {"type": "color", "color": "#0C0C0C"}, "foreground": "#F2F2F2", "accent": "#61D6D6"},
+            "navBar": {"ink": "#C1C1C1", "active": "#61D6D6"}
+          }
+        },
+        {
+          "id": "F9F1A5", "name": "PowerShell",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#012456", "surface": "#082D5E", "container": "#123869",
+                "ink": "#F5F8FF", "muted": "#BFD3F3", "accent": "#F9F1A5", "onAccent": "#112451", "line": "#7498BF",
+                "error": "#FFA7A2"
+              },
+              "queue": {"muted": "#BFD3F3"}
+            },
+            "player": {"background": {"type": "color", "color": "#012456"}, "foreground": "#F5F8FF", "accent": "#F9F1A5"},
+            "navBar": {"ink": "#BFD3F3", "active": "#F9F1A5"}
+          }
+        },
+        {
+          "id": "D5A5FF", "name": "One Half Dark",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#242932", "surface": "#292F39", "container": "#313745",
+                "ink": "#F0EEF5", "muted": "#C2C8D6", "accent": "#D5A5FF", "onAccent": "#281938", "line": "#858DA0",
+                "error": "#FF9A9F"
+              },
+              "queue": {"muted": "#C2C8D6"}
+            },
+            "player": {"background": {"type": "color", "color": "#242932"}, "foreground": "#F0EEF5", "accent": "#D5A5FF"},
+            "navBar": {"ink": "#C2C8D6", "active": "#D5A5FF"}
+          }
+        },
+        {
+          "id": "FFB64B", "name": "Amber CRT",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#120E06", "surface": "#1E180C", "container": "#2C2312",
+                "ink": "#FFF1CE", "muted": "#D8BF97", "accent": "#FFB64B", "onAccent": "#271704", "line": "#977A4E",
+                "error": "#FF9882"
+              },
+              "queue": {"muted": "#D8BF97"}
+            },
+            "player": {"background": {"type": "color", "color": "#120E06"}, "foreground": "#FFF1CE", "accent": "#FFB64B"},
+            "navBar": {"ink": "#D8BF97", "active": "#FFB64B"}
+          }
+        },
+        {
+          "id": "234FAD", "name": "One Half Light",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#FAFAFA", "surface": "#FFFFFF", "container": "#E9EBF0",
+                "ink": "#20242C", "muted": "#505666", "accent": "#234FAD", "onAccent": "#FFFFFF", "line": "#6C768C",
+                "error": "#A62238"
+              },
+              "queue": {"muted": "#505666"}
+            },
+            "player": {"background": {"type": "color", "color": "#FAFAFA"}, "foreground": "#20242C", "accent": "#234FAD"},
+            "navBar": {"ink": "#505666", "active": "#234FAD"}
+          }
+        },
+        {
+          "id": "99390B", "name": "Tango Light",
+          "patch": {
+            "theme": {
+              "colors": {
+                "dark": null, "light": null, "background": "#FCF6EC", "surface": "#FFFCF7", "container": "#EFE5D8",
+                "ink": "#292721", "muted": "#645748", "accent": "#99390B", "onAccent": "#FFFFFF", "line": "#877564",
+                "error": "#9E2020"
+              },
+              "queue": {"muted": "#645748"}
+            },
+            "player": {"background": {"type": "color", "color": "#FCF6EC"}, "foreground": "#292721", "accent": "#99390B"},
+            "navBar": {"ink": "#645748", "active": "#99390B"}
+          }
+        }
+      ]
+    },
+    {
+      "id": "start", "type": "choice", "name": "Home tab", "group": "Navigation", "default": "feed",
+      "choices": [
+        {"id": "feed", "name": "01 feed"},
+        {"id": "history", "name": "02 history"},
+        {"id": "explore", "name": "03 explore"}
+      ]
+    },
+    {
+      "id": "folder", "type": "choice", "name": "Library tab", "group": "Navigation", "default": "playlists",
+      "choices": [
+        {"id": "playlists", "name": "01 lists"},
+        {"id": "liked", "name": "02 liked"},
+        {"id": "local", "name": "03 local"},
+        {"id": "saved", "name": "04 offline"}
+      ]
+    },
+    {
+      "id": "pages", "type": "choice", "name": "Page layout", "group": "Navigation", "default": "console",
+      "choices": [
+        {"id": "console", "name": "Terminal"},
+        {"id": "native", "name": "LastWave"}
+      ],
+      "description": "The palette button on a Terminal page opens LastWave’s full view, including playlist editing and filters."
+    },
+    {
+      "id": "searchview", "type": "choice", "name": "Search results", "group": "Navigation", "default": "list",
+      "choices": [
+        {"id": "full", "name": "LastWave"},
+        {"id": "list", "name": "Terminal lists"}
+      ]
+    },
+    {
+      "id": "queue", "name": "Queue layout", "group": "Playback", "type": "choice", "default": "list",
+      "choices": [
+        {"id": "list", "name": "Numbered tracks"},
+        {"id": "time", "name": "Numbers and times", "patch": {"theme": {"queue": {"times": true}}}},
+        {"id": "tree", "name": "Folders", "patch": {"theme": {"queue": {"style": "tree", "header": "~/queue", "reorder": true}}}},
+        {"id": "native", "name": "LastWave", "patch": {"theme": {"queue": null}}}
+      ]
+    },
+    {
+      "id": "intro", "name": "Startup prompt", "group": "Display", "type": "choice", "default": "on",
+      "choices": [
+        {"id": "on", "name": "On"},
+        {"id": "off", "name": "Off", "patch": {"startup": null}}
+      ]
+    },
+    {
+      "id": "motion", "type": "choice", "name": "Feedback", "group": "Display", "default": "pulse",
+      "choices": [
+        {"id": "pulse", "name": "Key flash"},
+        {
+          "id": "quiet", "name": "Quiet",
+          "patch": {"theme": {"motion": "cut", "press": "default", "lyrics": {"cursor": false}}, "navBar": {"animations": null}, "player": {"animations": null}}
+        }
+      ]
+    },
+    {
+      "id": "columns", "name": "Glyph columns",
+      "description": "The cover switches between characters and the original artwork when tapped. Character shading needs Android 13 or newer.",
+      "type": "slider", "min": 40, "max": 120, "step": 8, "default": 80, "group": "Playback"
+    },
+    {"id": "plain", "name": "Original cover in Glyph", "type": "switch", "default": false, "group": "Playback"},
+    {"id": "spin", "type": "switch", "name": "Rotate vinyl during playback", "group": "Playback", "default": true},
+    {"id": "face", "name": "Player layout", "type": "text", "default": "glyph", "when": "$face=custom"},
+    {
+      "id": "lyrics", "type": "choice", "name": "Lyrics page", "group": "Playback", "default": "terminal",
+      "choices": [
+        {"id": "terminal", "name": "Prompt"},
+        {"id": "app", "name": "LastWave", "patch": {"theme": {"lyrics": null}}}
+      ]
+    },
+    {"id": "scopeblock", "name": "Spectrum panel", "type": "text", "default": "spacer", "when": "$face=custom"},
+    {"id": "scriptblock", "name": "Live lyric panel", "type": "text", "default": "spacer", "when": "$face=custom"}
+  ],
+  "pages": [
+    {
+      "id": "desk", "replace": "home", "header": false, "when": "$pages=console", "title": "LastWave",
+      "blocks": [
+        {
+          "type": "row", "gap": 8,
+          "blocks": [
+            {"type": "heading", "text": "> lastwave_", "size": 21, "weight": 1.45, "color": "$scheme"},
+            {
+              "type": "card", "go": "page:terminal", "corner": 0, "padding": 14,
+              "blocks": [
+                {"type": "heading", "text": "Terminal", "size": 14, "align": "center"}
+              ]
+            }
+          ]
+        },
+        {"type": "shader", "shader": "shaders/trace.agsl", "height": 56, "corner": 0},
+        {"type": "search", "text": "/ find music", "corner": 0},
+        {"type": "tabs", "setting": "start"},
+        {"type": "speeddial", "when": "$start=feed"},
+        {"type": "songs", "source": "feed", "corner": 0, "text": "~/quick picks", "limit": 6, "covers": false, "when": "$start=feed"},
+        {"type": "feed", "when": "$start=feed"},
+        {
+          "type": "albums", "source": "top", "corner": 0, "text": "~/albums", "layout": "row", "height": 116, "gap": 12,
+          "limit": 12, "when": "$start=history"
+        },
+        {"type": "songs", "source": "recent", "corner": 0, "text": "~/recent", "limit": 100, "covers": false, "when": "$start=history"},
+        {"type": "explore", "when": "$start=explore"},
+        {"type": "links", "links": ["discover", "releases", "podcasts", "moods", "genres"], "when": "$start=explore"},
+        {"type": "artists", "source": "top", "corner": 0, "text": "~/artists", "layout": "row", "height": 116, "gap": 12, "when": "$start=explore"},
+        {"type": "divider"},
+        {
+          "type": "row", "gap": 8,
+          "blocks": [
+            {"type": "card", "go": "settings", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Settings", "size": 14, "align": "center"}]},
+            {"type": "card", "go": "skins", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Skins", "size": 14, "align": "center"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collection", "replace": "library", "when": "$pages=console", "title": "Library", "header": false,
+      "blocks": [
+        {
+          "type": "row", "gap": 8,
+          "blocks": [
+            {"type": "heading", "text": "~/library", "size": 21, "weight": 1.45, "color": "$scheme"},
+            {
+              "type": "card", "go": "page:terminal", "corner": 0, "padding": 14,
+              "blocks": [
+                {"type": "heading", "text": "Terminal", "size": 14, "align": "center"}
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row", "gap": 8,
+          "blocks": [
+            {"type": "card", "go": "liked", "corner": 0, "padding": 12, "blocks": [{"type": "heading", "text": "Liked", "size": 14, "align": "center"}]},
+            {"type": "card", "go": "local", "corner": 0, "padding": 12, "blocks": [{"type": "heading", "text": "Local", "size": 14, "align": "center"}]},
+            {"type": "card", "go": "downloads", "corner": 0, "padding": 12, "blocks": [{"type": "heading", "text": "Saved", "size": 14, "align": "center"}]}
+          ]
+        },
+        {"type": "text", "text": "Use the palette button to manage playlists.", "size": 12, "when": "$folder=playlists"},
+        {"type": "tabs", "setting": "folder"},
+        {"type": "playlists", "source": "library", "corner": 0, "text": "~/playlists", "limit": 500, "when": "$folder=playlists"},
+        {"type": "songs", "source": "liked", "corner": 0, "text": "~/liked", "limit": 500, "covers": false, "when": "$folder=liked"},
+        {"type": "songs", "source": "local", "corner": 0, "text": "~/local", "limit": 500, "covers": false, "when": "$folder=local"},
+        {"type": "songs", "source": "downloads", "corner": 0, "text": "~/downloads", "limit": 500, "covers": false, "when": "$folder=saved"}
+      ]
+    },
+    {
+      "id": "query", "replace": "search", "title": "~/search", "when": "$searchview=list",
+      "blocks": [
+        {"type": "search", "text": "/ find music", "corner": 0},
+        {"type": "songs", "source": "results", "corner": 0, "covers": false},
+        {"type": "albums", "source": "results", "corner": 0, "covers": true},
+        {"type": "artists", "source": "results", "corner": 0, "covers": true},
+        {"type": "playlists", "source": "results", "corner": 0, "covers": true},
+        {"type": "text", "size": 12, "text": "Use the palette button for full search and filters."}
+      ]
+    },
+    {
+      "id": "artist", "replace": "artist", "title": "~/artist", "when": "$pages=console",
+      "blocks": [
+        {"type": "header", "corner": 0, "height": 156, "align": "start"},
+        {"type": "divider", "color": "#66{$scheme}"},
+        {"type": "bio"},
+        {"type": "songs", "source": "this", "corner": 0, "text": "~/tracks", "covers": false},
+        {"type": "albums", "source": "this", "corner": 0, "text": "~/albums", "layout": "row", "height": 116, "gap": 12},
+        {"type": "albums", "source": "singles", "corner": 0, "text": "~/singles", "layout": "row", "height": 116, "gap": 12},
+        {"type": "artists", "source": "this", "corner": 0, "text": "~/related", "layout": "row", "height": 116, "gap": 12}
+      ]
+    },
+    {
+      "id": "terminal", "title": "Terminal", "inSettings": true,
+      "blocks": [
+        {"type": "heading", "text": "> player style", "size": 18, "color": "$scheme"},
+        {"type": "styles"},
+        {
+          "type": "text",
+          "text": "Tap the cover to switch between characters and the original artwork. Character shading needs Android 13.",
+          "size": 13, "when": "$face=glyph"
+        },
+        {"type": "text", "text": "Drag around the rim to seek. You can pause the rotation in skin settings.", "size": 13, "when": "$face=platter"},
+        {"type": "text", "text": "The reels show how much tape is left. Tap the cassette to open the album.", "size": 13, "when": "$face=spool"},
+        {
+          "type": "text", "text": "Bass, midrange and treble drive separate traces. Tap the scope to open the equalizer.",
+          "size": 13, "when": "$face=scope"
+        },
+        {"type": "text", "text": "Tap a synced line to seek. Hold the lyrics to open display options.", "size": 13, "when": "$face=script"},
+        {"type": "heading", "text": "> color scheme", "size": 18, "color": "$scheme"},
+        {"type": "tabs", "setting": "scheme"},
+        {"type": "text", "text": "Open Color scheme in the player menu to compare swatches.", "size": 13},
+        {"type": "shader", "shader": "shaders/trace.agsl", "height": 56, "corner": 0},
+        {"type": "heading", "text": "> shortcuts", "size": 18, "color": "$scheme"},
+        {
+          "type": "row", "gap": 8,
+          "blocks": [
+            {"type": "card", "go": "settings", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Settings", "size": 14, "align": "center"}]},
+            {"type": "card", "go": "skins", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Skins", "size": 14, "align": "center"}]}
+          ]
+        },
+        {
+          "type": "row", "gap": 8,
+          "blocks": [
+            {"type": "card", "go": "stats", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Stats", "size": 14, "align": "center"}]},
+            {"type": "card", "go": "discover", "corner": 0, "padding": 14, "blocks": [{"type": "heading", "text": "Discover", "size": 14, "align": "center"}]}
+          ]
+        },
+        {"type": "divider"},
+        {"type": "heading", "text": "> display", "size": 18, "color": "$scheme"},
+        {"type": "text", "text": "Home, library and artists", "size": 13},
+        {"type": "tabs", "setting": "pages"},
+        {"type": "text", "text": "Search", "size": 13},
+        {"type": "tabs", "setting": "searchview"},
+        {"type": "text", "text": "Lyrics", "size": 13},
+        {"type": "tabs", "setting": "lyrics"},
+        {"type": "text", "text": "Queue", "size": 13},
+        {"type": "tabs", "setting": "queue"},
+        {"type": "text", "text": "Feedback", "size": 13},
+        {"type": "tabs", "setting": "motion"},
+        {"type": "text", "text": "Launch prompt", "size": 13},
+        {"type": "tabs", "setting": "intro"},
+        {"type": "divider"},
+        {"type": "settings.search", "text": "/ find a setting", "corner": 0},
+        {"type": "settings.categories"}
+      ]
+    }
+  ],
+  "miniPlayer": {
+    "height": 72, "margin": 10, "corner": 0, "progress": false, "borderWidth": 1, "borderColor": "#A3{$scheme}",
+    "blocks": [
+      {"type": "progress", "style": "segments", "steps": 64, "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "y": 0.055, "width": 0.98},
+      {
+        "type": "row", "width": 0.94, "y": 0.53, "gap": 6,
+        "children": [
+          {
+            "type": "column", "width": 1, "weight": 1, "align": "start", "gap": 2,
+            "children": [
+              {"type": "text", "text": "> {title}", "textSize": 15, "align": "start", "width": 1, "bold": true},
+              {"type": "text", "text": "{time}  {artist}", "textSize": 12, "align": "start", "width": 1, "alpha": 0.8, "when": "!buffering"},
+              {"type": "text", "text": "buffering …", "textSize": 12, "align": "start", "width": 1, "color": "$scheme", "when": "buffering"}
+            ]
+          },
+          {
+            "type": "stack", "action": "play", "minWidth": 48, "minHeight": 48, "borderWidth": 0,
+            "borderColor": "#A3{$scheme}", "color": "$scheme",
+            "children": [
+              {
+                "type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#081416",
+                "when": ["playing", "$scheme!=00634F", "$scheme!=234FAD", "$scheme!=99390B"]
+              },
+              {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=00634F"]},
+              {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=234FAD"]},
+              {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=99390B"]},
+              {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#081416", "when": ["paused", "$scheme!=00634F", "$scheme!=234FAD", "$scheme!=99390B"]},
+              {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=00634F"]},
+              {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=234FAD"]},
+              {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=99390B"]}
+            ]
+          },
+          {
+            "type": "stack", "action": "next", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+            "borderColor": "#A3{$scheme}", "when": "hasnext",
+            "children": [
+              {"type": "vector", "path": "M19 5H21V19H19ZM18 12L11 5V19ZM10 12L3 5V19Z"}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sheets": [
+    {
+      "id": "console", "title": "Audio controls", "height": 0.7, "corner": 0, "handle": true,
+      "elements": [
+        {
+          "type": "scroll", "width": 0.92, "maxWidth": 560, "height": 0.99, "arrange": "start", "gap": 6,
+          "children": [
+            {
+              "type": "text", "text": "> audio", "textSize": 13, "align": "start", "width": 1, "bold": true,
+              "color": "$scheme", "spacing": 0.08, "minHeight": 26
+            },
+            {
+              "type": "row", "width": 1, "gap": 8,
+              "children": [
+                {"type": "button", "action": "mute", "size": 34},
+                {"type": "volume", "weight": 1, "style": "segments", "thickness": 12, "steps": 32, "track": "#36{$scheme}"},
+                {"type": "text", "text": "{volume}%", "textSize": 13, "minWidth": 48}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "quality", "gap": 8, "padding": 8, "minHeight": 48, "when": "quality",
+              "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "signal", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{quality}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "speed", "gap": 8, "padding": 8, "minHeight": 48,
+              "children": [
+                {"type": "text", "text": "speed", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{speed}×", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "sleepTimer", "gap": 8, "padding": 8, "minHeight": 48,
+              "when": "sleeptimer", "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "sleep", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{sleep}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "sleepTimer", "gap": 8, "padding": 8, "minHeight": 48,
+              "when": "!sleeptimer", "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "sleep", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "off", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "equalizer", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "EQ", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "autoEq", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "AutoEQ", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "output", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Output", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text", "text": "> transport", "textSize": 13, "align": "start", "width": 1, "bold": true,
+              "color": "$scheme", "spacing": 0.08, "minHeight": 26
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "back30", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "−30s", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "back10", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "−10s", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "forward10", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "+10s", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "forward30", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "+30s", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "restart", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Restart", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "rotate", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Rotate", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "video", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Video", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text", "text": "> track", "textSize": 13, "align": "start", "width": 1, "bold": true,
+              "color": "$scheme", "spacing": 0.08, "minHeight": 26
+            },
+            {
+              "type": "row", "width": 1, "action": "details", "gap": 8, "padding": 8, "minHeight": 48,
+              "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "title", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{title}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "artist", "gap": 8, "padding": 8, "minHeight": 48,
+              "children": [
+                {"type": "text", "text": "artist", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{artist}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "album", "gap": 8, "padding": 8, "minHeight": 48, "color": "#12{$scheme}",
+              "children": [
+                {"type": "text", "text": "album", "textSize": 13, "weight": 1, "align": "start", "alpha": 0.84},
+                {"type": "text", "text": "{album}", "textSize": 14, "weight": 1.6, "align": "start", "color": "$scheme", "bold": true},
+                {"type": "text", "text": ">", "textSize": 14, "color": "$scheme"}
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "share", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Share", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "addToPlaylist", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1.5,
+                  "children": [
+                    {"type": "text", "text": "Add to list", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "jam", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Jam", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1.5,
+                  "children": [
+                    {"type": "text", "text": "Track menu", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "radio", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Radio", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "download", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Download", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "search:{artist}", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Search", "textSize": 13}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "gap": 6,
+              "children": [
+                {
+                  "type": "stack", "action": "page:terminal", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1, "color": "#12{$scheme}",
+                  "children": [
+                    {"type": "text", "text": "> Terminal", "textSize": 13}
+                  ]
+                },
+                {
+                  "type": "stack", "action": "sheet:colors", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                  "borderColor": "#A3{$scheme}", "weight": 1,
+                  "children": [
+                    {"type": "text", "text": "Colors", "textSize": 13, "color": "$scheme"}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"id": "queue", "title": "Queue tools", "height": 0.86, "corner": 0, "elements": [{"type": "appqueue", "width": 1, "height": 1, "header": true}]},
+    {
+      "id": "lyrics", "title": "Lyrics tools", "height": 0.86, "corner": 0,
+      "elements": [
+        {"type": "applyrics", "width": 1, "height": 1, "header": true}
+      ]
+    },
+    {
+      "id": "colors", "title": "Color scheme", "height": 0.81, "corner": 0,
+      "elements": [
+        {
+          "type": "scroll", "width": 0.92, "maxWidth": 520, "height": 0.98, "gap": 6, "arrange": "start",
+          "children": [
+            {"type": "text", "text": "> dark", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "minHeight": 28, "bold": true},
+            {
+              "type": "row", "width": 1, "action": "set:scheme=70F1C0", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#5E777C", "color": "#090F12",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=70F1C0", "color": "#70F1C0"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=70F1C0", "color": "#ABC1C2"},
+                {"type": "text", "text": "Phosphor", "textSize": 14, "weight": 1, "align": "start", "color": "#EEF6EF", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#ABC1C2", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#FF938B", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#70F1C0", "maxWidth": 16}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "set:scheme=61D6D6", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#747474", "color": "#0C0C0C",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=61D6D6", "color": "#61D6D6"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=61D6D6", "color": "#C1C1C1"},
+                {"type": "text", "text": "Campbell", "textSize": 14, "weight": 1, "align": "start", "color": "#F2F2F2", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#C1C1C1", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#FF8982", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#61D6D6", "maxWidth": 16}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "set:scheme=F9F1A5", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#7498BF", "color": "#012456",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=F9F1A5", "color": "#F9F1A5"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=F9F1A5", "color": "#BFD3F3"},
+                {"type": "text", "text": "PowerShell", "textSize": 14, "weight": 1, "align": "start", "color": "#F5F8FF", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#BFD3F3", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#FFA7A2", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#F9F1A5", "maxWidth": 16}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "set:scheme=D5A5FF", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#858DA0", "color": "#242932",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=D5A5FF", "color": "#D5A5FF"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=D5A5FF", "color": "#C2C8D6"},
+                {"type": "text", "text": "One Half Dark", "textSize": 14, "weight": 1, "align": "start", "color": "#F0EEF5", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#C2C8D6", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#FF9A9F", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#D5A5FF", "maxWidth": 16}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "set:scheme=FFB64B", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#977A4E", "color": "#120E06",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=FFB64B", "color": "#FFB64B"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=FFB64B", "color": "#D8BF97"},
+                {"type": "text", "text": "Amber CRT", "textSize": 14, "weight": 1, "align": "start", "color": "#FFF1CE", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#D8BF97", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#FF9882", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#FFB64B", "maxWidth": 16}
+                  ]
+                }
+              ]
+            },
+            {"type": "text", "text": "> light", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "minHeight": 28, "bold": true},
+            {
+              "type": "row", "width": 1, "action": "set:scheme=00634F", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#687F80", "color": "#F6F5ED",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=00634F", "color": "#00634F"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=00634F", "color": "#425D61"},
+                {"type": "text", "text": "Paper", "textSize": 14, "weight": 1, "align": "start", "color": "#12272A", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#425D61", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#A42128", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#00634F", "maxWidth": 16}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "set:scheme=234FAD", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#6C768C", "color": "#FAFAFA",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=234FAD", "color": "#234FAD"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=234FAD", "color": "#505666"},
+                {"type": "text", "text": "One Half Light", "textSize": 14, "weight": 1, "align": "start", "color": "#20242C", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#505666", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#A62238", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#234FAD", "maxWidth": 16}
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row", "width": 1, "action": "set:scheme=99390B", "gap": 10, "padding": 10, "minHeight": 52,
+              "borderWidth": 1, "borderColor": "#877564", "color": "#FCF6EC",
+              "children": [
+                {"type": "text", "text": "[x]", "textSize": 13, "bold": true, "when": "$scheme=99390B", "color": "#99390B"},
+                {"type": "text", "text": "[ ]", "textSize": 13, "when": "$scheme!=99390B", "color": "#645748"},
+                {"type": "text", "text": "Tango Light", "textSize": 14, "weight": 1, "align": "start", "color": "#292721", "bold": true},
+                {
+                  "type": "row", "gap": 1,
+                  "children": [
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#645748", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#9E2020", "maxWidth": 16},
+                    {"type": "vector", "path": "M1 4H23V20H1Z", "color": "#99390B", "maxWidth": 16}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "player": {
+    "name": "Terminal", "background": {"type": "color", "color": "#090F12"}, "foreground": "#EEF6EF",
+    "accent": "$scheme", "artwork": {"shape": "square"},
+    "variants": [
+      {
+        "id": "glyph", "name": "Glyph · ASCII cover", "values": {"face": "glyph"},
+        "patch": {"artwork": {"shader": {"file": "shaders/glyph.agsl", "uniforms": {"columns": "$columns"}}}}
+      },
+      {
+        "id": "platter", "name": "Platter · vinyl dial", "values": {"face": "platter"},
+        "patch": {"artwork": {"shape": "circle", "spin": "$spin", "spinSeconds": 24, "shader": "shaders/platter.agsl"}}
+      },
+      {"id": "spool", "name": "Spool · cassette", "values": {"face": "spool"}},
+      {
+        "id": "scope", "name": "Scope · live spectrum", "values": {"face": "scope", "scopeblock": "stack"},
+        "patch": {"visualizer": {"style": "bars", "height": 48, "thickness": 0.57}}
+      },
+      {"id": "script", "name": "Script · live lyrics", "values": {"face": "script", "scriptblock": "lyrics"}}
+    ],
+    "menu": [
+      {"title": "Audio controls", "action": "sheet:console"},
+      {"title": "Color scheme", "action": "sheet:colors"},
+      {"title": "Terminal", "action": "page:terminal"},
+      {"action": "output"},
+      {"action": "quality", "when": "quality"},
+      {"title": "Queue tools", "action": "sheet:queue"},
+      {"title": "Lyrics tools", "action": "sheet:lyrics"}
+    ],
+    "animations": {
+      "load": {"seconds": 0.21, "keyframes": [{"opacity": 0.3, "x": -5}, {"opacity": 1, "x": 0}]},
+      "mark": {"seconds": 0.22, "keyframes": [{"scale": 1}, {"scale": 1.12}, {"scale": 1}]}
+    },
+    "elements": [
+      {
+        "type": "scroll", "width": 0.92, "height": 0.98, "maxWidth": 576, "maxHeight": 1120,
+        "children": [
+          {
+            "type": "column", "width": 1, "height": 0.973, "minHeight": 516, "maxHeight": 1120, "gap": 6,
+            "children": [
+              {
+                "type": "row", "width": 1, "gap": 9,
+                "children": [
+                  {
+                    "type": "stack", "action": "collapse", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}",
+                    "children": [
+                      {"type": "vector", "path": "M3 8H6V11H9V14H15V11H18V8H21V12H18V15H15V18H9V15H6V12H3Z"}
+                    ]
+                  },
+                  {
+                    "type": "column", "width": 1, "weight": 1, "align": "start", "action": "page:terminal", "minHeight": 48,
+                    "children": [
+                      {
+                        "type": "row", "width": 1, "arrange": "start",
+                        "children": [
+                          {"type": "text", "text": "lw / {$face}", "textSize": 13, "align": "start", "color": "$scheme", "bold": true},
+                          {"type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=quiet"},
+                          {
+                            "type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=pulse",
+                            "animation": {"type": "blink", "seconds": 1.25, "amount": 0.76}
+                          }
+                        ]
+                      },
+                      {"type": "text", "text": "buffering …", "textSize": 11, "align": "start", "width": 1, "when": "buffering"},
+                      {"type": "text", "text": "playing", "textSize": 11, "align": "start", "width": 1, "alpha": 0.8, "when": ["playing", "!buffering", "!casting"]},
+                      {"type": "text", "text": "casting", "textSize": 11, "align": "start", "width": 1, "color": "$scheme", "when": ["playing", "!buffering", "casting"]},
+                      {"type": "text", "text": "paused", "textSize": 11, "align": "start", "width": 1, "alpha": 0.8, "when": ["paused", "!buffering"]}
+                    ]
+                  },
+                  {"type": "button", "action": "bestPart", "size": 36, "when": "bestpart", "color": "$scheme"},
+                  {
+                    "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}",
+                    "children": [
+                      {"type": "vector", "path": "M3 10H7V14H3ZM10 10H14V14H10ZM17 10H21V14H17Z"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "when": "$face=script", "gap": 6,
+                "children": [
+                  {
+                    "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
+                    "enter": {"animation": "load", "eachSong": true},
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
+                      {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                    ],
+                    "weight": 1
+                  },
+                  {"type": "button", "action": "lyricsOptions", "size": 34, "color": "$scheme"}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 12, "when": "$face=spool",
+                "children": [
+                  {"type": "image", "source": "cover", "width": 0.16, "maxWidth": 64},
+                  {
+                    "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
+                    "enter": {"animation": "load", "eachSong": true}, "weight": 1,
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
+                      {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                    ]
+                  }
+                ]
+              },
+              {"type": "spacer"},
+              {
+                "type": "stack", "width": 0.88, "maxWidth": 446, "shrink": true, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}", "color": "#12{$scheme}", "action": "set:plain",
+                "enter": {"animation": "load", "eachSong": true},
+                "children": [
+                  {
+                    "type": "stack", "padding": 8, "width": 1,
+                    "children": [
+                      {"type": "artwork", "width": 1, "when": "!$plain"},
+                      {"type": "image", "source": "cover", "width": 1, "when": "$plain"}
+                    ]
+                  },
+                  {
+                    "type": "vector", "path": "M0 8V0H8V1H1V8ZM92 0H100V8H99V1H92ZM0 92H1V99H8V100H0ZM99 92H100V100H92V99H99Z",
+                    "viewBox": "0 0 100 100", "width": 1, "color": "$scheme"
+                  }
+                ],
+                "when": "$face=glyph"
+              },
+              {
+                "type": "stack", "width": 0.87, "maxWidth": 430, "shrink": true,
+                "children": [
+                  {"type": "stack", "width": 1, "padding": 10, "children": [{"type": "artwork", "width": 1}]},
+                  {"type": "progress", "style": "ring", "steps": 52, "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "width": 1, "seek": true},
+                  {
+                    "type": "vector", "path": "M78 4H94V18H89V43L76 66L72 64L85 42V18H78ZM72 63L77 66L73 73L68 70Z",
+                    "viewBox": "0 0 100 100", "color": "$scheme", "width": 1
+                  }
+                ],
+                "when": "$face=platter"
+              },
+              {
+                "type": "stack", "shrink": true, "action": "album", "width": 1, "height": 0.36, "maxHeight": 310, "corner": 1,
+                "children": [
+                  {"type": "image", "source": "cover", "width": 1, "alpha": 0.23, "height": 1},
+                  {"type": "shader", "shader": {"file": "shaders/spool.agsl", "animated": true}, "width": 1, "height": 1}
+                ],
+                "when": "$face=spool"
+              },
+              {
+                "type": "$scopeblock", "borderWidth": 1, "borderColor": "#A3{$scheme}", "width": 1, "height": 0.36,
+                "maxHeight": 320, "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "equalizer",
+                "children": [
+                  {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/scope.agsl", "animated": true, "beat": true}},
+                  {"type": "visualizer", "width": 1, "alpha": 0.76, "height": 0.06, "maxHeight": 62},
+                  {
+                    "type": "row", "align": "start", "arrange": "between", "width": 1, "height": 1, "padding": 10,
+                    "children": [
+                      {"type": "text", "text": "LO MID HI", "color": "$scheme", "textSize": 11, "weight": 1, "align": "start"},
+                      {"type": "text", "text": "{percent}%", "textSize": 11}
+                    ]
+                  }
+                ],
+                "when": "$face=scope"
+              },
+              {
+                "type": "$scriptblock", "shrink": true, "width": 1, "height": 0.52, "maxHeight": 625,
+                "lyrics": {
+                  "textSize": 20, "weight": 500, "align": "start", "gap": 14, "anchor": 0.4, "fade": 0.075, "seek": true,
+                  "transition": 240, "past": {"opacity": 0.74}, "next": {"opacity": 0.84}, "current": {"color": "$scheme"},
+                  "subLineSize": 14, "words": false, "lines": 0
+                },
+                "when": "$face=script"
+              },
+              {"type": "spacer"},
+              {
+                "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
+                "enter": {"animation": "load", "eachSong": true}, "when": ["$face!=script", "$face!=spool", "$face!=scope"],
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
+                  {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 10, "when": "$face=scope",
+                "children": [
+                  {
+                    "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
+                    "enter": {"animation": "load", "eachSong": true}, "weight": 1,
+                    "children": [
+                      {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
+                      {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "equalizer", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}",
+                    "children": [
+                      {"type": "text", "text": "EQ", "textSize": 14, "color": "$scheme"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 4,
+                "children": [
+                  {
+                    "type": "stack", "weight": 1, "action": "quality", "minHeight": 48, "when": "quality", "arrange": "start",
+                    "children": [
+                      {"type": "text", "text": "{quality}", "textSize": 12, "align": "start", "width": 1, "color": "$scheme"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "borderWidth": 0,
+                    "borderColor": "#A3{$scheme}",
+                    "children": [
+                      {"type": "text", "text": "{speed}×", "textSize": 13}
+                    ]
+                  },
+                  {"type": "button", "action": "sleepTimer", "size": 32, "when": "!sleeptimer"},
+                  {
+                    "type": "stack", "action": "sleepTimer", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}", "when": "sleeptimer",
+                    "children": [
+                      {"type": "text", "text": "{sleep}", "textSize": 12, "color": "$scheme"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "sheet:console", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}", "color": "#12{$scheme}",
+                    "children": [
+                      {"type": "vector", "path": "M2 5H6V3H10V9H6V7H2ZM12 5H22V7H12ZM2 11H14V9H18V15H14V13H2ZM20 11H22V13H20ZM2 17H8V15H12V21H8V19H2ZM14 17H22V19H14Z"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 10,
+                "children": [
+                  {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
+                  {
+                    "type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme",
+                    "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=glyph"
+                  },
+                  {
+                    "type": "progress", "style": "segments", "steps": 36, "thickness": 14, "color": "$scheme",
+                    "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=scope"
+                  },
+                  {
+                    "type": "progress", "style": "dots", "steps": 28, "thickness": 6, "color": "$scheme", "track": "#36{$scheme}",
+                    "weight": 1, "seek": true, "when": "$face=platter"
+                  },
+                  {
+                    "type": "progress", "style": "knob", "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "weight": 1,
+                    "seek": true, "when": "$face=script"
+                  },
+                  {"type": "text", "text": "{duration}", "textSize": 12, "alpha": 0.84}
+                ],
+                "when": "$face!=spool"
+              },
+              {
+                "type": "row", "width": 1, "gap": 5,
+                "children": [
+                  {
+                    "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {
+                        "type": "vector",
+                        "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                        "when": "!shuffle"
+                      },
+                      {
+                        "type": "vector",
+                        "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                        "when": "shuffle", "color": "$scheme"
+                      },
+                      {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "shuffle"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}", "weight": 1.1,
+                    "children": [
+                      {"type": "vector", "path": "M3 5H5V19H3ZM6 12L13 5V19ZM14 12L21 5V19Z"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "play", "minWidth": 48, "minHeight": 54, "borderWidth": 0,
+                    "borderColor": "#A3{$scheme}", "color": "$scheme", "weight": 1.46,
+                    "children": [
+                      {
+                        "type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#081416",
+                        "when": ["playing", "$scheme!=00634F", "$scheme!=234FAD", "$scheme!=99390B"]
+                      },
+                      {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=00634F"]},
+                      {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=234FAD"]},
+                      {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=99390B"]},
+                      {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#081416", "when": ["paused", "$scheme!=00634F", "$scheme!=234FAD", "$scheme!=99390B"]},
+                      {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=00634F"]},
+                      {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=234FAD"]},
+                      {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=99390B"]}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "next", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}", "weight": 1.1,
+                    "children": [
+                      {"type": "vector", "path": "M19 5H21V19H19ZM18 12L11 5V19ZM10 12L3 5V19Z"}
+                    ]
+                  },
+                  {
+                    "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                    "children": [
+                      {"type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z", "when": "!repeat"},
+                      {
+                        "type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z",
+                        "when": "repeat", "color": "$scheme"
+                      },
+                      {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "repeat"},
+                      {"type": "vector", "path": "M10 10L12 8H13V15H11V11H10Z", "color": "$scheme", "when": "repeatone"}
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "row", "width": 1, "gap": 10,
+                "children": [
+                  {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
+                  {"type": "progress", "style": "segments", "steps": 30, "thickness": 12, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
+                  {"type": "text", "text": "−{left}", "textSize": 12, "alpha": 0.84}
+                ],
+                "when": "$face=spool"
+              },
+              {
+                "type": "row", "width": 1, "gap": 10,
+                "children": [
+                  {
+                    "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                    "borderColor": "#A3{$scheme}", "color": "#12{$scheme}", "padding": 8,
+                    "children": [
+                      {"type": "text", "text": "lyrics", "textSize": 12, "bold": true}
+                    ]
+                  },
+                  {
+                    "type": "column", "width": 1, "weight": 1, "align": "start", "minHeight": 48, "action": "queue", "gap": 1,
+                    "children": [
+                      {"type": "text", "text": "queue {index}/{count}", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "bold": true},
+                      {"type": "text", "text": "> {nexttitle}", "textSize": 12, "align": "start", "width": 1, "when": "hasnext"},
+                      {"type": "text", "text": "end of queue", "textSize": 12, "align": "start", "width": 1, "alpha": 0.8, "when": "!hasnext"}
+                    ]
+                  },
+                  {"type": "button", "action": "like", "size": 36, "on": {"like": "mark"}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "landscape": [
+      {
+        "type": "column", "width": 0.394, "x": 0.22, "height": 0.94, "maxHeight": 650, "maxWidth": 520, "gap": 4,
+        "children": [
+          {
+            "type": "row", "width": 1, "gap": 6,
+            "children": [
+              {
+                "type": "stack", "action": "collapse", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}",
+                "children": [
+                  {"type": "vector", "path": "M3 8H6V11H9V14H15V11H18V8H21V12H18V15H15V18H9V15H6V12H3Z"}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "weight": 1, "align": "start", "action": "page:terminal", "minHeight": 48,
+                "children": [
+                  {
+                    "type": "row", "width": 1, "arrange": "start",
+                    "children": [
+                      {"type": "text", "text": "{$face}", "textSize": 13, "align": "start", "color": "$scheme", "bold": true},
+                      {"type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=quiet"},
+                      {
+                        "type": "text", "text": "_", "textSize": 14, "color": "$scheme", "when": "$motion=pulse",
+                        "animation": {"type": "blink", "seconds": 1.25, "amount": 0.76}
+                      }
+                    ]
+                  },
+                  {"type": "text", "text": "buffering …", "textSize": 11, "align": "start", "width": 1, "when": "buffering"},
+                  {"type": "text", "text": "playing", "textSize": 11, "align": "start", "width": 1, "alpha": 0.8, "when": ["playing", "!buffering", "!casting"]},
+                  {"type": "text", "text": "casting", "textSize": 11, "align": "start", "width": 1, "color": "$scheme", "when": ["playing", "!buffering", "casting"]},
+                  {"type": "text", "text": "paused", "textSize": 11, "align": "start", "width": 1, "alpha": 0.8, "when": ["paused", "!buffering"]}
+                ]
+              },
+              {
+                "type": "stack", "action": "menu", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}",
+                "children": [
+                  {"type": "vector", "path": "M3 10H7V14H3ZM10 10H14V14H10ZM17 10H21V14H17Z"}
+                ]
+              }
+            ]
+          },
+          {"type": "spacer"},
+          {
+            "type": "stack", "width": 0.88, "maxWidth": 446, "shrink": true, "borderWidth": 1,
+            "borderColor": "#A3{$scheme}", "color": "#12{$scheme}", "action": "set:plain",
+            "enter": {"animation": "load", "eachSong": true},
+            "children": [
+              {
+                "type": "stack", "padding": 8, "width": 1,
+                "children": [
+                  {"type": "artwork", "width": 1, "when": "!$plain"},
+                  {"type": "image", "source": "cover", "width": 1, "when": "$plain"}
+                ]
+              },
+              {
+                "type": "vector", "path": "M0 8V0H8V1H1V8ZM92 0H100V8H99V1H92ZM0 92H1V99H8V100H0ZM99 92H100V100H92V99H99Z",
+                "viewBox": "0 0 100 100", "width": 1, "color": "$scheme"
+              }
+            ],
+            "when": "$face=glyph"
+          },
+          {
+            "type": "stack", "width": 0.87, "maxWidth": 430, "shrink": true,
+            "children": [
+              {"type": "stack", "width": 1, "padding": 10, "children": [{"type": "artwork", "width": 1}]},
+              {"type": "progress", "style": "ring", "steps": 52, "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "width": 1, "seek": true},
+              {
+                "type": "vector", "path": "M78 4H94V18H89V43L76 66L72 64L85 42V18H78ZM72 63L77 66L73 73L68 70Z",
+                "viewBox": "0 0 100 100", "color": "$scheme", "width": 1
+              }
+            ],
+            "when": "$face=platter"
+          },
+          {
+            "type": "stack", "shrink": true, "action": "album", "width": 1, "height": 0.7, "maxHeight": 310, "corner": 1,
+            "children": [
+              {"type": "image", "source": "cover", "width": 1, "alpha": 0.23, "height": 1},
+              {"type": "shader", "shader": {"file": "shaders/spool.agsl", "animated": true}, "width": 1, "height": 1}
+            ],
+            "when": "$face=spool"
+          },
+          {
+            "type": "$scopeblock", "borderWidth": 1, "borderColor": "#A3{$scheme}", "width": 1, "height": 0.7,
+            "maxHeight": 320, "color": "#12{$scheme}", "shrink": true, "align": "end", "action": "equalizer",
+            "children": [
+              {"type": "shader", "width": 1, "height": 1, "shader": {"file": "shaders/scope.agsl", "animated": true, "beat": true}},
+              {"type": "visualizer", "width": 1, "alpha": 0.76, "height": 0.115, "maxHeight": 62},
+              {
+                "type": "row", "align": "start", "arrange": "between", "width": 1, "height": 1, "padding": 10,
+                "children": [
+                  {"type": "text", "text": "LO MID HI", "color": "$scheme", "textSize": 11, "weight": 1, "align": "start"},
+                  {"type": "text", "text": "{percent}%", "textSize": 11}
+                ]
+              }
+            ],
+            "when": "$face=scope"
+          },
+          {
+            "type": "$scriptblock", "shrink": true, "width": 1, "height": 0.7, "maxHeight": 625,
+            "lyrics": {
+              "textSize": 20, "weight": 500, "align": "start", "gap": 14, "anchor": 0.4, "fade": 0.075, "seek": true,
+              "transition": 240, "past": {"opacity": 0.74}, "next": {"opacity": 0.84}, "current": {"color": "$scheme"},
+              "subLineSize": 14, "words": false, "lines": 0
+            },
+            "when": "$face=script"
+          },
+          {"type": "spacer"}
+        ]
+      },
+      {
+        "type": "scroll", "x": 0.708, "width": 0.538, "height": 0.94, "maxWidth": 580, "gap": 6,
+        "children": [
+          {
+            "type": "row", "width": 1, "gap": 6,
+            "children": [
+              {
+                "type": "column", "width": 1, "gap": 3, "align": "start", "minHeight": 48, "action": "details",
+                "enter": {"animation": "load", "eachSong": true},
+                "children": [
+                  {"type": "text", "text": "{title}", "textSize": 24, "align": "start", "width": 1, "bold": true},
+                  {"type": "text", "text": "{artist}", "textSize": 15, "align": "start", "width": 1, "alpha": 0.84}
+                ],
+                "weight": 1
+              },
+              {"type": "button", "action": "bestPart", "size": 36, "when": "bestpart", "color": "$scheme"}
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 4,
+            "children": [
+              {
+                "type": "stack", "weight": 1, "action": "quality", "minHeight": 48, "when": "quality", "arrange": "start",
+                "children": [
+                  {"type": "text", "text": "{quality}", "textSize": 12, "align": "start", "width": 1, "color": "$scheme"}
+                ]
+              },
+              {
+                "type": "stack", "action": "speed", "minWidth": 48, "minHeight": 48, "borderWidth": 0,
+                "borderColor": "#A3{$scheme}",
+                "children": [
+                  {"type": "text", "text": "{speed}×", "textSize": 13}
+                ]
+              },
+              {"type": "button", "action": "sleepTimer", "size": 32, "when": "!sleeptimer"},
+              {
+                "type": "stack", "action": "sleepTimer", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}", "when": "sleeptimer",
+                "children": [
+                  {"type": "text", "text": "{sleep}", "textSize": 12, "color": "$scheme"}
+                ]
+              },
+              {
+                "type": "stack", "action": "sheet:console", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}", "color": "#12{$scheme}",
+                "children": [
+                  {"type": "vector", "path": "M2 5H6V3H10V9H6V7H2ZM12 5H22V7H12ZM2 11H14V9H18V15H14V13H2ZM20 11H22V13H20ZM2 17H8V15H12V21H8V19H2ZM14 17H22V19H14Z"}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 10,
+            "children": [
+              {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
+              {
+                "type": "progress", "style": "segments", "steps": 52, "thickness": 10, "color": "$scheme",
+                "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=glyph"
+              },
+              {
+                "type": "progress", "style": "segments", "steps": 36, "thickness": 14, "color": "$scheme",
+                "track": "#36{$scheme}", "weight": 1, "seek": true, "when": "$face=scope"
+              },
+              {
+                "type": "progress", "style": "dots", "steps": 28, "thickness": 6, "color": "$scheme", "track": "#36{$scheme}",
+                "weight": 1, "seek": true, "when": "$face=platter"
+              },
+              {
+                "type": "progress", "style": "knob", "thickness": 3, "color": "$scheme", "track": "#36{$scheme}", "weight": 1,
+                "seek": true, "when": "$face=script"
+              },
+              {"type": "text", "text": "{duration}", "textSize": 12, "alpha": 0.84}
+            ],
+            "when": "$face!=spool"
+          },
+          {
+            "type": "row", "width": 1, "gap": 5,
+            "children": [
+              {
+                "type": "stack", "action": "shuffle", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {
+                    "type": "vector",
+                    "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                    "when": "!shuffle"
+                  },
+                  {
+                    "type": "vector",
+                    "path": "M3 6H7L17 16H18V13L23 17L18 21V18H16L6 8H3ZM3 16H6L9 13L10.5 14.5L7 18H3ZM13 9L16 6H18V3L23 7L18 11V8H17L14.5 10.5Z",
+                    "when": "shuffle", "color": "$scheme"
+                  },
+                  {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "shuffle"}
+                ]
+              },
+              {
+                "type": "stack", "action": "previous", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}", "weight": 1.1,
+                "children": [
+                  {"type": "vector", "path": "M3 5H5V19H3ZM6 12L13 5V19ZM14 12L21 5V19Z"}
+                ]
+              },
+              {
+                "type": "stack", "action": "play", "minWidth": 48, "minHeight": 54, "borderWidth": 0,
+                "borderColor": "#A3{$scheme}", "color": "$scheme", "weight": 1.46,
+                "children": [
+                  {
+                    "type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#081416",
+                    "when": ["playing", "$scheme!=00634F", "$scheme!=234FAD", "$scheme!=99390B"]
+                  },
+                  {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=00634F"]},
+                  {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=234FAD"]},
+                  {"type": "vector", "path": "M5 4H10V20H5ZM14 4H19V20H14Z", "color": "#FFFFFF", "when": ["playing", "$scheme=99390B"]},
+                  {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#081416", "when": ["paused", "$scheme!=00634F", "$scheme!=234FAD", "$scheme!=99390B"]},
+                  {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=00634F"]},
+                  {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=234FAD"]},
+                  {"type": "vector", "path": "M5 3L21 12L5 21Z", "color": "#FFFFFF", "when": ["paused", "$scheme=99390B"]}
+                ]
+              },
+              {
+                "type": "stack", "action": "next", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}", "weight": 1.1,
+                "children": [
+                  {"type": "vector", "path": "M19 5H21V19H19ZM18 12L11 5V19ZM10 12L3 5V19Z"}
+                ]
+              },
+              {
+                "type": "stack", "action": "repeat", "minWidth": 48, "minHeight": 48,
+                "children": [
+                  {"type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z", "when": "!repeat"},
+                  {
+                    "type": "vector", "path": "M2 7L5 4H16V1L21 5L16 9V6H6L4 8V12H2ZM22 17L19 20H8V23L3 19L8 15V18H18L20 16V12H22Z",
+                    "when": "repeat", "color": "$scheme"
+                  },
+                  {"type": "vector", "path": "M9 22H15V24H9Z", "color": "$scheme", "when": "repeat"},
+                  {"type": "vector", "path": "M10 10L12 8H13V15H11V11H10Z", "color": "$scheme", "when": "repeatone"}
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row", "width": 1, "gap": 10,
+            "children": [
+              {"type": "text", "text": "{time}", "textSize": 12, "bold": true},
+              {"type": "progress", "style": "segments", "steps": 30, "thickness": 12, "color": "$scheme", "track": "#36{$scheme}", "weight": 1, "seek": true},
+              {"type": "text", "text": "−{left}", "textSize": 12, "alpha": 0.84}
+            ],
+            "when": "$face=spool"
+          },
+          {
+            "type": "row", "width": 1, "gap": 10,
+            "children": [
+              {
+                "type": "stack", "action": "lyrics", "minWidth": 48, "minHeight": 48, "borderWidth": 1,
+                "borderColor": "#A3{$scheme}", "color": "#12{$scheme}", "padding": 8,
+                "children": [
+                  {"type": "text", "text": "lyrics", "textSize": 12, "bold": true}
+                ]
+              },
+              {
+                "type": "column", "width": 1, "weight": 1, "align": "start", "minHeight": 48, "action": "queue", "gap": 1,
+                "children": [
+                  {"type": "text", "text": "queue {index}/{count}", "textSize": 13, "align": "start", "width": 1, "color": "$scheme", "bold": true},
+                  {"type": "text", "text": "> {nexttitle}", "textSize": 12, "align": "start", "width": 1, "when": "hasnext"},
+                  {"type": "text", "text": "end of queue", "textSize": 12, "align": "start", "width": 1, "alpha": 0.8, "when": "!hasnext"}
+                ]
+              },
+              {"type": "button", "action": "like", "size": 36, "on": {"like": "mark"}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "players": []
+}
