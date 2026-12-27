@@ -1,0 +1,74 @@
+{
+  "format": 1, "id": "terminal-ui", "name": "Terminal UI", "author": "Pyrexus", "version": "1.0",
+  "description": "A music console in DM Mono. Pick a player and its light or dark palette under Player style. Open Terminal from Home for shortcuts and display settings.",
+  "sharedFont": "dm-mono",
+  "theme": {
+    "colors": {
+      "dark": {
+        "background": "#090F12", "surface": "#101A1D", "container": "#19272B", "ink": "#EEF6EF", "muted": "#ABC1C2",
+        "accent": "#70F1C0", "onAccent": "#08241E", "line": "#51696F", "error": "#FF938B"
+      },
+      "light": {
+        "background": "#F6F5ED", "surface": "#FFFEF6", "container": "#E1EAE6", "ink": "#12272A", "muted": "#425D61",
+        "accent": "#00634F", "onAccent": "#FFFFFF", "line": "#748B8B", "error": "#A42128"
+      }
+    },
+    "font": "fonts/DMMono-Medium.ttf", "corners": "square", "outline": 1, "glass": false, "coverTint": false,
+    "detailLayout": "terminal", "dropdown": "outlined", "motion": "fade", "press": "flicker",
+    "lyrics": {"style": "terminal", "header": "~/lyrics", "prompt": "> ", "timestamps": true, "cursor": true, "transport": true, "tools": true},
+    "queue": {
+      "style": "custom", "title": "~/queue", "numbers": true, "covers": false, "times": true, "corner": 0, "gap": 2,
+      "textSize": 15, "weight": 500, "reorder": true, "remove": true, "tap": true
+    }
+  },
+  "looks": {"themeMode": "$mode", "menuBlur": false}, "topBar": "compact",
+  "navBar": {
+    "tabs": ["feed", "stats", "playlists"], "labels": "always", "margin": 10, "height": 62, "corner": 0,
+    "borderWidth": 1, "iconSize": 22, "indicator": "line",
+    "animations": {
+      "press": {"seconds": 0.15, "keyframes": [{"scale": 1}, {"scale": 0.92}, {"scale": 1}]},
+      "select": {"seconds": 0.18, "keyframes": [{"y": 2, "opacity": 0.78}, {"y": 0, "opacity": 1}]}
+    }
+  },
+  "sheet": {"corner": 0, "borderWidth": 1, "dim": 0.56, "handle": true}, "menu": {"corner": 0, "borderWidth": 1},
+  "dialog": {"corner": 0, "borderWidth": 1},
+  "startup": {"lines": ["> lastwave", "  audio / ready"], "cursor": true, "seconds": 1.1, "letterMs": 27, "size": 17, "font": "fonts/DMMono-Medium.ttf"},
+  "settings": [
+    {
+      "id": "queue", "name": "Queue layout", "group": "Playback", "type": "choice", "default": "list",
+      "choices": [
+        {"id": "list", "name": "Numbered tracks"},
+        {"id": "tree", "name": "Folders", "patch": {"theme": {"queue": {"style": "tree", "header": "~/queue", "reorder": true}}}},
+        {"id": "native", "name": "LastWave", "patch": {"theme": {"queue": null}}}
+      ]
+    },
+    {
+      "id": "intro", "name": "Startup prompt", "group": "Display", "type": "choice", "default": "on",
+      "choices": [
+        {"id": "on", "name": "On"},
+        {"id": "off", "name": "Off", "patch": {"startup": null}}
+      ]
+    },
+    {
+      "id": "motion", "type": "choice", "name": "Feedback", "group": "Display", "default": "pulse",
+      "choices": [
+        {"id": "pulse", "name": "Key flash"},
+        {
+          "id": "quiet", "name": "Quiet",
+          "patch": {"theme": {"motion": "cut", "press": "default", "lyrics": {"cursor": false}}, "navBar": {"animations": null}, "startup": null}
+        }
+      ]
+    },
+    {"id": "mode", "name": "mode", "type": "text", "default": "dark", "when": "$mode=custom"},
+    {"id": "base", "name": "base", "type": "color", "default": "#090F12", "when": "$mode=custom"},
+    {"id": "panel", "name": "panel", "type": "color", "default": "#101A1D", "when": "$mode=custom"},
+    {"id": "raise", "name": "raise", "type": "color", "default": "#19272B", "when": "$mode=custom"},
+    {"id": "ink", "name": "ink", "type": "color", "default": "#EEF6EF", "when": "$mode=custom"},
+    {"id": "sub", "name": "sub", "type": "color", "default": "#ABC1C2", "when": "$mode=custom"},
+    {"id": "rule", "name": "rule", "type": "color", "default": "#51696F", "when": "$mode=custom"},
+    {"id": "lit", "name": "lit", "type": "color", "default": "#70F1C0", "when": "$mode=custom"},
+    {"id": "key", "name": "key", "type": "color", "default": "#08241E", "when": "$mode=custom"},
+    {"id": "mark", "name": "mark", "type": "color", "default": "#FFBD71", "when": "$mode=custom"},
+    {"id": "day", "name": "day", "type": "slider", "default": 0, "when": "$mode=custom"}
+  ]
+}
